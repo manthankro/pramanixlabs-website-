@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Check, Search, X } from 'lucide-react';
+import { Check, Loader2, Search, X } from 'lucide-react';
 import { LEGAL_DOCS, type CaseStudy, type ProductCardItem } from '../data/content';
+import { saveBookingRequest, saveExposureCheckLog } from '../lib/firebase';
 import {
   buildExposurePreview,
   createReferenceId,
@@ -124,18 +125,20 @@ export function BookingModal({
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [scope, setScope] = useState(presetPlan ?? 'Pramanix AI Suite');
-  const [errors, setErrors] = useState<{ name?: string; email?: string; company?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; email?: string; company?: string; submit?: string }>({});
+  const [saving, setSaving] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
   useEffect(() => {
     if (open) {
       setScope(presetPlan ?? 'Pramanix AI Suite');
       setErrors({});
+      setSaving(false);
       setSubmittedRef(null);
     }
   }, [open, presetPlan]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validation = validateBookingForm({ name, email, company });
     if (!validation.valid) {
@@ -143,7 +146,23 @@ export function BookingModal({
       return;
     }
     setErrors({});
-    setSubmittedRef(createReferenceId(`${email.trim().toLowerCase()}-${scope}`));
+    setSaving(true);
+    const refId = createReferenceId(`${email.trim().toLowerCase()}-${scope}-${Date.now()}`);
+    try {
+      await saveBookingRequest({
+        name,
+        email,
+        company,
+        scope,
+        mode,
+        referenceId: refId,
+      });
+      setSubmittedRef(refId);
+    } catch {
+      setErrors({ submit: 'Could not save your request right now. Please try again.' });
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -157,9 +176,9 @@ export function BookingModal({
           <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-cyan-glow text-obsidian">
             <Check className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl font-medium text-white">Request confirmed</h3>
+          <h3 className="font-display text-2xl font-medium text-white">Request saved</h3>
           <p className="text-sm leading-relaxed text-slate-300">
-            Thank you, <strong className="text-white">{name}</strong>. Our engineering team received
+            Thank you, <strong className="text-white">{name}</strong>. Our engineering team saved
             your <strong className="text-white">{scope}</strong> request for{' '}
             <strong className="text-white">{company}</strong> and will reply to{' '}
             <span className="text-cyan-glow">{email}</span> within one business day.
@@ -249,11 +268,25 @@ export function BookingModal({
             </select>
           </div>
 
+          {errors.submit && (
+            <p className="rounded-lg border border-coral-reticle/40 bg-coral-reticle/10 px-3.5 py-2.5 text-xs text-coral-reticle">
+              {errors.submit}
+            </p>
+          )}
+
           <button
             type="submit"
-            className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-full bg-cyan-glow px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-ice"
+            disabled={saving}
+            className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-cyan-glow px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-ice disabled:cursor-not-allowed disabled:opacity-65"
           >
-            {mode === 'trial' ? 'Request Pilot Access' : 'Confirm Request'}
+            {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            <span>
+              {saving
+                ? 'Saving request…'
+                : mode === 'trial'
+                  ? 'Request Pilot Access'
+                  : 'Confirm Request'}
+            </span>
           </button>
         </form>
       )}
@@ -272,22 +305,38 @@ export function ExposureCheckModal({
 }) {
   const [domainInput, setDomainInput] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
   const [report, setReport] = useState<ExposurePreviewReport | null>(null);
 
   useEffect(() => {
-    if (open) setError(null);
+    if (open) {
+      setError(null);
+      setSavedNotice(false);
+    }
   }, [open]);
 
-  const handleRun = (e: FormEvent) => {
+  const handleRun = async (e: FormEvent) => {
     e.preventDefault();
     const check = normalizeAndValidateDomain(domainInput);
     if (!check.valid) {
       setError(check.error ?? 'Invalid domain.');
       setReport(null);
+      setSavedNotice(false);
       return;
     }
     setError(null);
-    setReport(buildExposurePreview(check.normalizedDomain));
+    setSaving(true);
+    const nextReport = buildExposurePreview(check.normalizedDomain);
+    setReport(nextReport);
+    try {
+      await saveExposureCheckLog(nextReport);
+      setSavedNotice(true);
+    } catch {
+      setSavedNotice(false);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -316,10 +365,15 @@ export function ExposureCheckModal({
         />
         <button
           type="submit"
-          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-cyan-glow px-6 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-ice"
+          disabled={saving}
+          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-cyan-glow px-6 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-ice disabled:opacity-65"
         >
-          <Search className="h-4 w-4" aria-hidden="true" />
-          <span>Run Preview</span>
+          {saving ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Search className="h-4 w-4" aria-hidden="true" />
+          )}
+          <span>{saving ? 'Logging…' : 'Run Preview'}</span>
         </button>
       </form>
       {error && <p className="mt-2 pl-3 text-xs text-coral-reticle">{error}</p>}
@@ -329,7 +383,10 @@ export function ExposureCheckModal({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-mono text-sm font-medium text-cyan-glow">{report.domain}</p>
-              <p className="text-xs text-slate-400">Illustrative preview · {report.checkedAt}</p>
+              <p className="text-xs text-slate-400">
+                Modeled surface preview · {report.checkedAt}
+                {savedNotice ? ' · Request logged' : ''}
+              </p>
             </div>
             <div className="flex gap-6 text-right">
               <div>

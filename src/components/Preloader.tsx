@@ -21,7 +21,7 @@ export function Preloader() {
     if (!visible) return;
     let rafId = 0;
     const start = performance.now();
-    const duration = 900;
+    const duration = 520;
 
     const tick = (now: number) => {
       const ratio = Math.min(1, (now - start) / duration);
@@ -29,7 +29,7 @@ export function Preloader() {
       if (ratio < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
-        window.setTimeout(() => setVisible(false), 240);
+        window.setTimeout(() => setVisible(false), 140);
       }
     };
 
@@ -49,8 +49,8 @@ export function Preloader() {
           aria-label="Loading PramanixLabs"
           initial={{ opacity: 1 }}
           exit={{ clipPath: 'inset(0 0 100% 0)', opacity: 0.96 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[120] flex flex-col justify-between bg-[#070a0f] p-5 font-mono text-xs text-slate-300 sm:p-8"
+          transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-[120] flex flex-col justify-between bg-[#06090b] p-5 font-mono text-xs text-slate-300 sm:p-8"
         >
           <div className="crt-vertical-scanlines pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
 
@@ -93,9 +93,9 @@ export function Preloader() {
                 initial={{ opacity: 0.25, scale: 0.92 }}
                 animate={{ opacity: 0.95, scale: 1 }}
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                className="flex items-center justify-center rounded-2xl border border-cyan-glow/20 bg-obsidian-card/60 p-10 shadow-[0_0_80px_rgba(91,141,239,0.12)]"
+                className="flex items-center justify-center rounded-2xl border border-cyan-glow/20 bg-obsidian-card/60 p-10 shadow-[0_0_80px_rgba(16,229,165,0.14)]"
               >
-                <BrandMark className="h-24 w-24 sm:h-28 sm:w-28" color="#5B8DEF" />
+                <BrandMark className="h-24 w-24 sm:h-28 sm:w-28" color="#10E5A5" />
               </motion.div>
             </div>
           </div>

@@ -28,7 +28,7 @@ export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionPro
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
-    const id = window.setInterval(() => setTick((t) => t + 1), 900);
+    const id = window.setInterval(() => setTick((t) => t + 1), 1800);
     return () => window.clearInterval(id);
   }, []);
 
@@ -144,7 +144,7 @@ export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionPro
                 <span className="hero-reveal-line block">AI Offensive Security.</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="hero-reveal-line block bg-gradient-to-r from-cyan-glow via-[#8CB2FA] to-emerald-pillar bg-clip-text text-transparent">
+                <span className="hero-reveal-line block bg-gradient-to-r from-cyan-glow via-[#6FF7C9] to-emerald-pillar bg-clip-text text-transparent">
                   Built, Proven.
                 </span>
               </span>
@@ -161,7 +161,7 @@ export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionPro
                 proof_verified ✓
               </span>
               <span className="rounded-sm border border-obsidian-border bg-obsidian/70 px-2 py-0.5 text-cyan-glow">
-                fp_rate: 0.0%
+                p95_latency: 184ms
               </span>
             </div>
           </div>
@@ -219,7 +219,7 @@ export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionPro
                 key={`${b.row}-${b.col}`}
                 className="transition-opacity duration-700"
                 style={{
-                  backgroundColor: isSpark ? 'rgba(91, 141, 239, 0.45)' : '#080A0F',
+                  backgroundColor: isSpark ? 'rgba(16, 229, 165, 0.52)' : '#06090B',
                   opacity: isSpark ? 0.9 : active ? 1 : 0,
                 }}
               />

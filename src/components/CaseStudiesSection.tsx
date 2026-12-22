@@ -24,12 +24,12 @@ export function CaseStudiesSection({ onSelectCaseStudy }: CaseStudiesSectionProp
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10 xl:px-16">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <PixelScannerHeading barColor="#2553C7">
+          <PixelScannerHeading barColor="#0A6E57">
             <p className="mb-3 font-mono text-xs font-medium text-obsidian/65">
-              Measured deployments
+              Reference benchmarks
             </p>
             <h2 className="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.025em] text-obsidian">
-              Measured impact, real deployments
+              Verified specs, operating profiles
             </h2>
           </PixelScannerHeading>
 
@@ -92,7 +92,7 @@ export function CaseStudiesSection({ onSelectCaseStudy }: CaseStudiesSectionProp
                     referrerPolicy="no-referrer"
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 mix-blend-screen transition-all duration-300 group-hover/case:translate-x-2 group-hover/case:opacity-28"
-                    style={{ filter: 'hue-rotate(190deg) saturate(1.7)' }}
+                    style={{ filter: 'hue-rotate(15deg) saturate(1.4)' }}
                   />
                 </>
               ) : (
@@ -130,7 +130,7 @@ export function CaseStudiesSection({ onSelectCaseStudy }: CaseStudiesSectionProp
             </div>
 
             {/* 2-column oversized pixel-font metric cards with subtle scroll-velocity skew */}
-            <ScrollVelocitySkew maxSkew={1}>
+            <ScrollVelocitySkew maxSkew={0.5}>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {active.metrics.map((metric, idx) => (
                   <div

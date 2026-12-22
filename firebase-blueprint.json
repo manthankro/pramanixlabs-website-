@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "BookingRequest": {
+      "title": "BookingRequest",
+      "description": "Pilot trial or demo request submitted by a prospective customer.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of the requester."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$",
+          "description": "Work email address of the requester (PII, admin-read only)."
+        },
+        "company": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Organization or team name."
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "Pramanix AI Suite",
+            "KavachScan",
+            "Restovra",
+            "SECOND-LIFE-ID",
+            "Pramanix Shelf",
+            "RELIC",
+            "Starter Plan",
+            "Growth Plan",
+            "Enterprise Plan",
+            "Pramanix Support"
+          ],
+          "description": "Product or plan selected during booking."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["trial", "demo"],
+          "description": "Whether the request is a pilot trial or guided demo."
+        },
+        "referenceId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^PMX-[0-9]{6}$",
+          "description": "Customer-facing confirmation reference identifier."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "archived"],
+          "description": "Triage status managed by verified administrators."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded on submission."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded when an admin updates status."
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "company",
+        "scope",
+        "mode",
+        "referenceId",
+        "status",
+        "createdAt"
+      ]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Release updates and early access email subscription.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$",
+          "description": "Subscriber email address (PII, admin-read only)."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["newsletter_bar", "footer_cta"],
+          "description": "Placement where the subscription originated."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded on signup."
+        }
+      },
+      "required": ["email", "source", "createdAt"]
+    },
+    "ExposureCheckLog": {
+      "title": "ExposureCheckLog",
+      "description": "Logged KavachScan passive domain preview request.",
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 253,
+          "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$",
+          "description": "Normalized root domain evaluated in the passive preview."
+        },
+        "subdomainsCount": {
+          "type": "integer",
+          "description": "Preview count of modeled subdomains."
+        },
+        "exposedCount": {
+          "type": "integer",
+          "description": "Preview count of modeled exposed services."
+        },
+        "cveCount": {
+          "type": "integer",
+          "description": "Preview count of modeled candidate CVEs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded on preview run."
+        }
+      },
+      "required": [
+        "domain",
+        "subdomainsCount",
+        "exposedCount",
+        "cveCount",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Elevated administrator record provisioned out-of-band.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$",
+          "description": "Administrator verified email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingRequest" },
+      "description": "Write-only public intake for demo/trial bookings; readable, updatable, and deletable exclusively by verified admins."
+    },
+    "/newsletterSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Write-only public intake for release email signups; readable and deletable exclusively by verified admins."
+    },
+    "/exposureChecks/{checkId}": {
+      "schema": { "$ref": "#/entities/ExposureCheckLog" },
+      "description": "Write-only public log of passive KavachScan domain previews; readable and deletable exclusively by verified admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Out-of-band admin role registry; no client writes permitted."
+    }
+  }
+}

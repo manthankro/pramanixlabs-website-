@@ -19,6 +19,7 @@ import { CorridorFooterSection } from './components/CorridorFooterSection';
 import { FloatingEdgeWidgets } from './components/FloatingEdgeWidgets';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/motion/CustomCursor';
+import { AdminInboxModal } from './components/AdminInboxModal';
 import {
   BookingModal,
   CaseStudyModal,
@@ -45,6 +46,7 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState<ProductCardItem | null>(null);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
   const [legalDoc, setLegalDoc] = useState<'terms' | 'privacy' | 'security' | null>(null);
+  const [inboxOpen, setInboxOpen] = useState(false);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -112,6 +114,7 @@ export default function App() {
           onOpenBooking={openDemo}
           onOpenTrial={() => openTrial('Pramanix AI Suite')}
           onOpenExposureCheck={() => setExposureOpen(true)}
+          onOpenInbox={() => setInboxOpen(true)}
         />
 
         <FloatingEdgeWidgets
@@ -141,6 +144,7 @@ export default function App() {
           onOpenTrial={() => openTrial('Pramanix AI Suite')}
           onOpenBooking={openDemo}
           onOpenLegal={(doc) => setLegalDoc(doc)}
+          onOpenInbox={() => setInboxOpen(true)}
         />
 
         <BookingModal
@@ -166,6 +170,7 @@ export default function App() {
           onStartTrial={(preset) => openTrial(preset)}
         />
         <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
+        <AdminInboxModal open={inboxOpen} onClose={() => setInboxOpen(false)} />
       </div>
     </MotionConfig>
   );

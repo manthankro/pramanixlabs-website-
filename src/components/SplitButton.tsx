@@ -23,7 +23,7 @@ export function SplitButton({
 }: SplitButtonProps) {
   const iconBoxStyles =
     variant === 'dark'
-      ? 'bg-obsidian text-cyan-glow group-hover:bg-[#2553C7] group-hover:text-white'
+      ? 'bg-obsidian text-cyan-glow group-hover:bg-[#0A6E57] group-hover:text-white'
       : variant === 'light'
         ? 'bg-cyan-ice text-obsidian group-hover:bg-white'
         : 'bg-cyan-glow text-obsidian group-hover:bg-white';

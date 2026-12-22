@@ -34,7 +34,7 @@ export function StickyPillarsSection() {
   return (
     <section id="pillars" data-nav-theme="dark" className="relative bg-obsidian py-24 lg:py-32">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <PixelScannerHeading className="mb-10" barColor="#22B8A6">
+        <PixelScannerHeading className="mb-10" barColor="#22D3EE">
           <p className="mb-3 font-mono text-xs text-cyan-glow">Lifecycle architecture</p>
           <h2 className="max-w-2xl text-balance font-display text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.025em] text-white">
             One continuous loop from code to verified proof.
@@ -44,15 +44,15 @@ export function StickyPillarsSection() {
         {/* Sticky Pillar Tabs with soft red, orange, and teal radial blurs tucked behind */}
         <div className="sticky top-[74px] z-30 mb-10 overflow-hidden rounded-full border border-obsidian-border bg-obsidian/92 px-3 py-2 backdrop-blur-md">
           <div
-            className="pointer-events-none absolute -top-6 left-6 h-20 w-40 rounded-full bg-[#E06C75]/35 blur-2xl"
+            className="pointer-events-none absolute -top-6 left-6 h-20 w-40 rounded-full bg-[#F46B7A]/32 blur-2xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -top-6 left-36 h-20 w-40 rounded-full bg-[#E09F5A]/30 blur-2xl"
+            className="pointer-events-none absolute -top-6 left-36 h-20 w-40 rounded-full bg-[#F5B762]/28 blur-2xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -top-6 left-64 h-20 w-40 rounded-full bg-[#22B8A6]/32 blur-2xl"
+            className="pointer-events-none absolute -top-6 left-64 h-20 w-40 rounded-full bg-[#10E5A5]/32 blur-2xl"
             aria-hidden="true"
           />
           <div className="relative z-10 flex flex-wrap items-center gap-2">

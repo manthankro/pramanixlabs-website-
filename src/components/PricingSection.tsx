@@ -25,7 +25,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
       id="pricing"
       data-nav-theme="dark"
       aria-label="Plans and infrastructure"
-      className="relative overflow-hidden border-t border-obsidian-border bg-[#0b0e15] py-24 text-white lg:py-32"
+      className="relative overflow-hidden border-t border-obsidian-border bg-[#090e10] py-24 text-white lg:py-32"
     >
       <div
         className="crt-vertical-scanlines pointer-events-none absolute inset-0 opacity-25"
@@ -38,7 +38,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-10 xl:px-16">
         <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <PixelScannerHeading barColor="#5B8DEF">
+          <PixelScannerHeading barColor="#10E5A5">
             <p className="mb-3 font-mono text-xs text-cyan-glow">Plans &amp; deployment</p>
             <h2 className="max-w-2xl text-balance font-display text-[clamp(2rem,3.8vw,3.3rem)] font-medium leading-[1.06] tracking-[-0.025em] text-white">
               Transparent tiers engineered for continuous velocity.
@@ -98,7 +98,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                 onMouseMove={handleCardMove}
                 className={`spotlight-card group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border p-8 transition-colors duration-300 ${
                   plan.featured
-                    ? 'border-cyan-glow/60 bg-obsidian-card shadow-[0_24px_64px_rgba(91,141,239,0.14)]'
+                    ? 'border-cyan-glow/60 bg-obsidian-card shadow-[0_24px_64px_rgba(16,229,165,0.14)]'
                     : 'border-obsidian-border bg-obsidian-soft/95 hover:border-cyan-glow/40'
                 }`}
               >

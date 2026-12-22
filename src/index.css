@@ -6,30 +6,30 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-pixel: "Silkscreen", ui-monospace, monospace;
 
-  --color-obsidian: #080a0f;
-  --color-obsidian-soft: #10141d;
-  --color-obsidian-card: #0c0f17;
-  --color-obsidian-border: #1e2535;
-  --color-cyan-glow: #5b8def;
-  --color-cyan-bright: #e8eef8;
-  --color-cyan-ice: #f4f6fa;
-  --color-indigo-shader: #7c8cff;
-  --color-violet-shader: #9b87f5;
-  --color-amber-reticle: #e09f5a;
-  --color-coral-reticle: #e06c75;
-  --color-emerald-pillar: #22b8a6;
-  --color-slate-muted: #98a2b3;
-  --color-mint: #5b8def;
-  --color-mint-soft: #8cb2fa;
-  --color-stone: #e6ebf5;
-  --color-stone-soft: #f7f9fc;
-  --color-sage-muted: #98a2b3;
+  --color-obsidian: #06090b;
+  --color-obsidian-soft: #0c1215;
+  --color-obsidian-card: #0a0f12;
+  --color-obsidian-border: #1a252a;
+  --color-cyan-glow: #10e5a5;
+  --color-cyan-bright: #e5ece9;
+  --color-cyan-ice: #f3f6f5;
+  --color-indigo-shader: #7c9bff;
+  --color-violet-shader: #a78bfa;
+  --color-amber-reticle: #f5b762;
+  --color-coral-reticle: #f46b7a;
+  --color-emerald-pillar: #22d3ee;
+  --color-slate-muted: #8fa3a6;
+  --color-mint: #10e5a5;
+  --color-mint-soft: #6ff7c9;
+  --color-stone: #dfe7e4;
+  --color-stone-soft: #f7faf9;
+  --color-sage-muted: #8fa3a6;
 }
 
 @layer base {
   html {
-    background-color: #080a0f;
-    color: #f4f6fa;
+    background-color: #06090b;
+    color: #f3f6f5;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -46,7 +46,7 @@
 
   body {
     overflow-x: hidden;
-    background-color: #080a0f;
+    background-color: #06090b;
   }
 
   h1,
@@ -76,8 +76,8 @@
   padding: 1px;
   background: radial-gradient(
     280px circle at var(--mx) var(--my),
-    rgba(91, 141, 239, 0.72),
-    rgba(34, 184, 166, 0.28) 42%,
+    rgba(16, 229, 165, 0.78),
+    rgba(34, 211, 238, 0.30) 42%,
     transparent 72%
   );
   -webkit-mask:
@@ -114,8 +114,8 @@
 .crt-vertical-scanlines {
   background-image: repeating-linear-gradient(
     to right,
-    rgba(91, 141, 239, 0.05) 0px,
-    rgba(91, 141, 239, 0.05) 1px,
+    rgba(16, 229, 165, 0.048) 0px,
+    rgba(16, 229, 165, 0.048) 1px,
     transparent 1px,
     transparent 5px
   );
@@ -124,8 +124,8 @@
 .crt-vertical-scanlines-light {
   background-image: repeating-linear-gradient(
     to right,
-    rgba(8, 10, 15, 0.038) 0px,
-    rgba(8, 10, 15, 0.038) 1px,
+    rgba(6, 9, 11, 0.036) 0px,
+    rgba(6, 9, 11, 0.036) 1px,
     transparent 1px,
     transparent 6px
   );
@@ -135,8 +135,8 @@
 .scanline-horizontal {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(8, 10, 15, 0.72) 0px,
-    rgba(8, 10, 15, 0.72) 2px,
+    rgba(6, 9, 11, 0.72) 0px,
+    rgba(6, 9, 11, 0.72) 2px,
     transparent 2px,
     transparent 6px
   );
@@ -145,8 +145,8 @@
 .scanline-horizontal-subtle {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(91, 141, 239, 0.055) 0px,
-    rgba(91, 141, 239, 0.055) 1px,
+    rgba(16, 229, 165, 0.055) 0px,
+    rgba(16, 229, 165, 0.055) 1px,
     transparent 1px,
     transparent 4px
   );
@@ -156,12 +156,12 @@
 .louver-rib-bg {
   background-image: repeating-linear-gradient(
     to bottom,
-    #080a0f 0px,
-    #080a0f 6px,
-    #151c2b 6px,
-    #151c2b 8px,
-    #0b0f18 8px,
-    #0b0f18 14px
+    #06090b 0px,
+    #06090b 6px,
+    #111c1f 6px,
+    #111c1f 8px,
+    #090e10 8px,
+    #090e10 14px
   );
 }
 
@@ -200,20 +200,20 @@
   background-image:
     linear-gradient(
       135deg,
-      rgba(91, 141, 239, 0.28) 0%,
-      rgba(124, 140, 255, 0.24) 52%,
-      rgba(34, 184, 166, 0.2) 100%
+      rgba(16, 229, 165, 0.24) 0%,
+      rgba(34, 211, 238, 0.18) 55%,
+      rgba(10, 110, 87, 0.24) 100%
     ),
     conic-gradient(
-      rgba(91, 141, 239, 0.14) 90deg,
+      rgba(16, 229, 165, 0.12) 90deg,
       transparent 90deg 180deg,
-      rgba(34, 184, 166, 0.1) 180deg 270deg,
+      rgba(34, 211, 238, 0.09) 180deg 270deg,
       transparent 270deg
     ),
     repeating-linear-gradient(
       to bottom,
-      rgba(8, 10, 15, 0.42) 0px,
-      rgba(8, 10, 15, 0.42) 1px,
+      rgba(6, 9, 11, 0.42) 0px,
+      rgba(6, 9, 11, 0.42) 1px,
       transparent 1px,
       transparent 4px
     );
@@ -234,19 +234,19 @@
 /* Chromatic / RGB glitch split */
 @keyframes chromaShift {
   0%, 82%, 100% {
-    text-shadow: -3px 0 rgba(224, 108, 117, 0.88), 3px 0 rgba(34, 184, 166, 0.85);
+    text-shadow: -3px 0 rgba(244, 107, 122, 0.88), 3px 0 rgba(16, 229, 165, 0.88);
     transform: translate3d(0, 0, 0);
   }
   85% {
-    text-shadow: -7px -1px rgba(224, 108, 117, 0.95), 6px 1px rgba(91, 141, 239, 0.95);
+    text-shadow: -7px -1px rgba(244, 107, 122, 0.95), 6px 1px rgba(34, 211, 238, 0.95);
     transform: translate3d(2px, -1px, 0);
   }
   90% {
-    text-shadow: 6px 1px rgba(34, 184, 166, 0.95), -6px -1px rgba(224, 108, 117, 0.9);
+    text-shadow: 6px 1px rgba(16, 229, 165, 0.95), -6px -1px rgba(244, 107, 122, 0.9);
     transform: translate3d(-2px, 1px, 0);
   }
   94% {
-    text-shadow: -4px 0 rgba(91, 141, 239, 0.92), 4px 0 rgba(224, 108, 117, 0.88);
+    text-shadow: -4px 0 rgba(16, 229, 165, 0.92), 4px 0 rgba(244, 107, 122, 0.88);
     transform: translate3d(1px, 0, 0);
   }
 }

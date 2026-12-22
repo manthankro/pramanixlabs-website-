@@ -30,7 +30,7 @@ function FallingCoinsCanvas() {
       y: (i * 37) % height,
       size: 7 + (i % 3) * 3,
       speed: 0.45 + (i % 4) * 0.25,
-      color: i % 3 === 0 ? '#5B8DEF' : i % 3 === 1 ? '#080A0F' : '#22B8A6',
+      color: i % 3 === 0 ? '#10E5A5' : i % 3 === 1 ? '#06090B' : '#22D3EE',
     }));
 
     let rafId = 0;
@@ -43,7 +43,7 @@ function FallingCoinsCanvas() {
           if (c.y > height + c.size) c.y = -c.size;
         }
         ctx.fillStyle = c.color;
-        ctx.globalAlpha = c.color === '#080A0F' ? 0.16 : 0.72;
+        ctx.globalAlpha = c.color === '#06090B' ? 0.16 : 0.72;
         ctx.fillRect(Math.round(c.x), Math.round(c.y), c.size, c.size);
         ctx.fillStyle = '#ffffff';
         ctx.globalAlpha = 0.35;
@@ -114,11 +114,11 @@ export function EcosystemStatsSection() {
       id="ecosystem"
       ref={sectionRef}
       data-nav-theme="light"
-      className="bg-gradient-to-b from-cyan-ice via-[#edf2fa] to-obsidian py-24 lg:py-32"
+      className="bg-gradient-to-b from-cyan-ice via-[#e7eeec] to-obsidian py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <PixelScannerHeading barColor="#2553C7">
+          <PixelScannerHeading barColor="#0A6E57">
             <p className="mb-3 font-mono text-xs font-medium text-obsidian/65">
               Ecosystem telemetry
             </p>
@@ -127,13 +127,13 @@ export function EcosystemStatsSection() {
             </h2>
           </PixelScannerHeading>
           <p className="max-w-[44ch] text-sm leading-relaxed text-obsidian/75">
-            Real operational metrics unifying Pramanix AI, KavachScan, Restovra, SECOND-LIFE-ID,
-            Pramanix Shelf, and RELIC.
+            Reference engineering metrics unifying Pramanix AI, KavachScan, Restovra,
+            SECOND-LIFE-ID, Pramanix Shelf, and RELIC.
           </p>
         </div>
 
-        {/* 5 Signature Animated Bento Stat Cards with subtle scroll-velocity skew */}
-        <ScrollVelocitySkew maxSkew={1.2}>
+        {/* 5 Signature Animated Bento Stat Cards with subtle executive scroll-velocity skew */}
+        <ScrollVelocitySkew maxSkew={0.6}>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
           {/* Card 1: Glowing orb sliced by horizontal scan-lines (>80%) */}
           <div className="stat-bento-card relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl border border-obsidian/10 bg-white p-8 md:col-span-5">
@@ -142,7 +142,7 @@ export function EcosystemStatsSection() {
               className="pointer-events-none absolute -right-10 -bottom-10 h-56 w-56"
               aria-hidden="true"
             >
-              <div className="animate-orb h-full w-full rounded-full bg-gradient-to-tr from-[#3b6ef5] via-cyan-glow to-emerald-pillar blur-md" />
+              <div className="animate-orb h-full w-full rounded-full bg-gradient-to-tr from-[#0A6E57] via-cyan-glow to-emerald-pillar blur-md" />
               <div className="scanline-horizontal absolute inset-0 rounded-full opacity-55" />
             </div>
 
@@ -181,7 +181,7 @@ export function EcosystemStatsSection() {
                   Proof-backed checks eliminate speculative noise
                 </p>
               </div>
-              <span className="font-mono text-xs text-cyan-glow">LIVE</span>
+              <span className="font-mono text-xs text-cyan-glow">SIGNAL</span>
             </div>
 
             {/* Scrolling odometer pixel readout */}
@@ -251,23 +251,23 @@ export function EcosystemStatsSection() {
 
             <div className="relative z-10">
               <p className="text-sm font-semibold text-obsidian">
-                Protected assets &amp; workflows
+                Sealed records &amp; audit proofs
               </p>
-              <p className="mt-1 text-xs text-obsidian/70">Across KavachScan &amp; RELIC vaults</p>
+              <p className="mt-1 text-xs text-obsidian/70">Cryptographically anchored in RELIC</p>
             </div>
 
             <div className="relative z-10 mt-12">
               <div className="font-pixel text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-none text-obsidian">
-                +150K
+                312K+
               </div>
               <p className="mt-2 text-xs font-medium text-obsidian/75">
-                Continuously monitored endpoints &amp; records
+                Timestamped Merkle-verified artifacts
               </p>
             </div>
           </div>
 
           {/* Card 5: 12x6 matrix of donut nodes (120K+) */}
-          <div className="stat-bento-card relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-xl border border-cyan-glow/25 bg-[#e2eaf7] p-8 text-obsidian md:col-span-4">
+          <div className="stat-bento-card relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-xl border border-cyan-glow/25 bg-[#e3ebe8] p-8 text-obsidian md:col-span-4">
             <div className="relative z-10">
               <p className="text-sm font-semibold text-obsidian">
                 Passports &amp; live orders synced
@@ -305,7 +305,7 @@ export function EcosystemStatsSection() {
             </div>
 
             <div className="relative z-10 font-pixel text-[clamp(2.4rem,3.6vw,3.25rem)] font-bold leading-none text-obsidian">
-              120K+
+              124.8K
             </div>
           </div>
           </div>

@@ -31,7 +31,7 @@ export function FloatingEdgeWidgets({
         aria-label="View ISO 27001 compliance and security policy"
         className={`fixed left-1 top-1/2 z-30 hidden -translate-y-1/2 cursor-pointer items-center gap-1.5 rounded-full border px-1 py-2.5 font-mono text-[9px] font-semibold tracking-wider backdrop-blur-md transition-colors duration-300 xl:flex ${
           isLight
-            ? 'border-obsidian/20 bg-obsidian text-cyan-glow hover:bg-[#2553C7] hover:text-white'
+            ? 'border-obsidian/20 bg-obsidian text-cyan-glow hover:bg-[#0A6E57] hover:text-white'
             : 'border-cyan-glow/35 bg-obsidian/85 text-cyan-ice hover:border-cyan-glow hover:bg-cyan-glow hover:text-obsidian'
         }`}
         style={{ writingMode: 'vertical-rl', transform: 'translateY(-50%) rotate(180deg)' }}
@@ -79,7 +79,7 @@ export function FloatingEdgeWidgets({
         aria-label="Open PramanixLabs support and demo request"
         className={`fixed bottom-4 left-4 z-30 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border shadow-xl backdrop-blur-md transition-all duration-200 hover:scale-105 ${
           isLight
-            ? 'border-obsidian/20 bg-obsidian text-cyan-glow hover:bg-[#2553C7] hover:text-white'
+            ? 'border-obsidian/20 bg-obsidian text-cyan-glow hover:bg-[#0A6E57] hover:text-white'
             : 'border-cyan-glow/45 bg-obsidian/92 text-cyan-glow hover:border-cyan-glow hover:bg-cyan-glow hover:text-obsidian'
         }`}
       >

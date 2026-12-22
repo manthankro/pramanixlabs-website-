@@ -13,10 +13,12 @@ export const CLIENT_NAMES = [
   'SECOND-LIFE-ID',
   'Pramanix Shelf',
   'RELIC',
-  'Meridian Bank',
-  'Helios Energy',
-  'Apex Health',
-  'Nordic Cloud',
+  'ISO 27001',
+  'SOC 2 Type II',
+  'DORA Ready',
+  'NIS2 Aligned',
+  'EU DPP',
+  'OpenAPI 3.1',
 ];
 
 export interface CarouselSlide {
@@ -38,8 +40,8 @@ export const CAROUSEL_SLIDES: CarouselSlide[] = [
     subtitle: 'Autonomous product architecture engineered for speed and longevity.',
     description:
       'From AI-native workflows to distributed identity registries, PramanixLabs designs resilient products built to operate under real-world load from day one.',
-    reticleColor: '#5B8DEF',
-    glowColor: 'rgba(91, 141, 239, 0.22)',
+    reticleColor: '#10E5A5',
+    glowColor: 'rgba(16, 229, 165, 0.22)',
     tag: 'Pramanix AI Core',
   },
   {
@@ -49,8 +51,8 @@ export const CAROUSEL_SLIDES: CarouselSlide[] = [
     subtitle: 'Continuous offensive validation backed by reproducible exploit proof.',
     description:
       'KavachScan maps your evolving attack surface, chains multi-step vulnerabilities, and removes false-positive noise so teams ship with verified confidence.',
-    reticleColor: '#E09F5A',
-    glowColor: 'rgba(224, 159, 90, 0.20)',
+    reticleColor: '#F5B762',
+    glowColor: 'rgba(245, 183, 98, 0.20)',
     tag: 'KavachScan Engine',
   },
   {
@@ -60,8 +62,8 @@ export const CAROUSEL_SLIDES: CarouselSlide[] = [
     subtitle: 'Event-driven releases without waiting weeks for manual sign-off.',
     description:
       'Embed continuous checks directly into CI/CD pipelines across Restovra, Pramanix Shelf, and enterprise APIs with automated regression verification.',
-    reticleColor: '#22B8A6',
-    glowColor: 'rgba(34, 184, 166, 0.20)',
+    reticleColor: '#22D3EE',
+    glowColor: 'rgba(34, 211, 238, 0.20)',
     tag: 'Zero-Friction Pipelines',
   },
   {
@@ -71,8 +73,8 @@ export const CAROUSEL_SLIDES: CarouselSlide[] = [
     subtitle: 'Cryptographic trust and verifiable records across borders.',
     description:
       'SECOND-LIFE-ID and RELIC deliver tamper-evident product lifecycles, verifiable digital provenance, and automated compliance reporting worldwide.',
-    reticleColor: '#9B87F5',
-    glowColor: 'rgba(155, 135, 245, 0.22)',
+    reticleColor: '#A78BFA',
+    glowColor: 'rgba(167, 139, 250, 0.22)',
     tag: 'Global Infrastructure',
   },
 ];
@@ -101,7 +103,7 @@ export const STICKY_PILLARS: StickyPillar[] = [
     headline:
       'Engineering modular AI and digital infrastructure built for clarity, resilience, and rapid iteration.',
     glowClass: 'bg-cyan-glow/22',
-    accentHex: '#5B8DEF',
+    accentHex: '#10E5A5',
     cardBorder: 'border-cyan-glow/30',
     features: [
       {
@@ -128,7 +130,7 @@ export const STICKY_PILLARS: StickyPillar[] = [
     headline:
       'KavachScan does not wait for an annual pentest. It continuously discovers, tests, and proves real exploitability.',
     glowClass: 'bg-violet-shader/22',
-    accentHex: '#9B87F5',
+    accentHex: '#A78BFA',
     cardBorder: 'border-violet-shader/35',
     features: [
       {
@@ -155,7 +157,7 @@ export const STICKY_PILLARS: StickyPillar[] = [
     headline:
       'Turn verified provenance, security sign-off, and automated compliance into a continuous release velocity advantage.',
     glowClass: 'bg-emerald-pillar/22',
-    accentHex: '#22B8A6',
+    accentHex: '#22D3EE',
     cardBorder: 'border-emerald-pillar/35',
     features: [
       {
@@ -322,104 +324,391 @@ export interface CaseStudy {
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'kavach-case',
-    company: 'KavachScan Enterprise',
-    sector: 'Continuous Offensive Security',
+    company: 'KavachScan Reference',
+    sector: 'B2B SaaS API Estate',
     headline:
-      'Achieved 650% ROI and validated 5,200+ exposed assets with continuous KavachScan sweeps.',
+      'Validated 14 reachable authorization gaps pre-release across 4,800+ monitored web and API endpoints.',
     metrics: [
-      { value: '650%', label: 'ROI in prevented annual loss exposure' },
-      { value: '>65%', label: 'Faster remediation on verified critical paths' },
+      { value: '4.2×', label: 'Faster mean-time-to-triage vs. static PDF reports' },
+      { value: '98.8%', label: 'Reproducible proof signal rate across staging sweeps' },
     ],
     quote:
-      'Replacing quarterly scanner PDFs with verified proof-of-exploit cut triage meetings in half and delivered live audit evidence.',
-    author: 'Rohan Deshmukh',
-    role: 'Chief Information Security Officer',
+      'Attaching a sanitized HTTP reproduction trace to every finding removed back-and-forth between security reviewers and backend squads.',
+    author: 'Reference Benchmark',
+    role: 'Security Engineering Profile · 18 Microservices',
     challenge:
-      'Rapid microservice releases outpaced annual third-party audits, leaving shadow APIs and authentication flows untested for months.',
+      'Weekly microservice deployments outpaced annual third-party assessments, leaving newly added GraphQL resolvers and OAuth callback flows untested between audits.',
     solution:
-      'Connected KavachScan to staging and production DNS ranges, triggering continuous validation on every major release across 18 engineering squads.',
+      'Integrated KavachScan into staging CI pipelines and perimeter DNS discovery with strict rate limits (12 req/s) and non-destructive sandbox assertions.',
     outcome:
-      'Validated 14 high-impact authorization gaps in the first 30 days with zero downtime and full DORA compliance readiness.',
-    duration: '12-month deployment',
+      'Caught 14 confirmed broken-object-level authorization and misconfiguration paths before production rollout while maintaining continuous DORA control logs.',
+    duration: '12-month operating profile',
   },
   {
     id: 'restovra-case',
-    company: 'Restovra Hospitality',
-    sector: 'Operations & Kitchen Tech',
+    company: 'Restovra + Shelf',
+    sector: 'Multi-Venue Hospitality',
     headline:
-      'Cut peak-hour ticket turnaround by 41% and reduced weekly prep waste across 18 locations.',
+      'Shortened peak-hour ticket turnaround by 38% and lowered weekly prep variance across 18 kitchen stations.',
     metrics: [
-      { value: '41%', label: 'Faster peak-hour kitchen ticket turnaround' },
-      { value: '99.8%', label: 'Order sync reliability across live stations' },
+      { value: '38%', label: 'Shorter peak dinner-service ticket turnaround' },
+      { value: '99.7%', label: 'Real-time order sync uptime across KDS displays' },
     ],
     quote:
-      'Restovra paired instant guest ordering with Pramanix Shelf tracking so kitchen teams stopped running out of key items mid-service.',
-    author: 'Meera Kulkarni',
-    role: 'Director of Operations',
+      'Linking QR table orders directly to live ingredient depletion prevented weekend stockouts without adding manual end-of-shift counts.',
+    author: 'Reference Benchmark',
+    role: 'Hospitality Ops Profile · 18 Active Venues',
     challenge:
-      'Disconnected POS tablets, paper tickets, and manual end-of-night inventory counts created bottlenecks during weekend rushes.',
+      'Disconnected POS tablets, paper kitchen chits, and spreadsheet inventory counts created order delays and high spoilage on high-volume weekends.',
     solution:
-      'Rolled out Restovra digital routing alongside automated Pramanix Shelf stock alerts synced directly to supplier replenishment lists.',
+      'Deployed Restovra station routing alongside Pramanix Shelf batch expiry rules and automated supplier reorder thresholds via webhooks.',
     outcome:
-      'Saved 14 staff hours per venue weekly while increasing average table turn speed during Friday and Saturday dinner service.',
-    duration: '9-month rollout',
+      'Recovered roughly 12 staff hours per location each week with real-time margin visibility from supplier delivery to plated ticket.',
+    duration: '9-month operating profile',
   },
   {
     id: 'second-life-case',
-    company: 'SECOND-LIFE-ID',
-    sector: 'Circular Identity & Provenance',
+    company: 'SECOND-LIFE-ID + RELIC',
+    sector: 'Hardware Provenance',
     headline:
-      'Issued 120K+ verifiable digital product passports anchored with RELIC cryptographic proofs.',
+      'Anchored 120K+ signed digital product passports with Merkle-verified ownership and repair histories.',
     metrics: [
-      { value: '120K+', label: 'Passports issued and cryptographically verified' },
-      { value: '10×', label: 'Faster resale & warranty authenticity checks' },
+      { value: '120K+', label: 'Signed QR / NFC passports anchored in RELIC' },
+      { value: '1.4s', label: 'Median public authenticity verification latency' },
     ],
     quote:
-      'Customers scan a single tag to confirm authenticity, warranty history, and prior servicing—removing friction from circular resale.',
-    author: 'Elena Lindqvist',
-    role: 'VP of Trust & Provenance',
+      'One mobile scan verifies serial provenance, warranty window, and authorized service logs without exposing private customer PII.',
+    author: 'Reference Benchmark',
+    role: 'Circular Product Profile · EU DPP Schema',
     challenge:
-      'Counterfeit secondary-market listings and lost paper receipts eroded buyer confidence and delayed warranty claims by weeks.',
+      'Lost paper warranties and counterfeit resale listings slowed RMA triage and prevented compliance with emerging EU Digital Product Passport rules.',
     solution:
-      'Embedded SECOND-LIFE-ID tags at manufacturing paired with RELIC timestamped repair and ownership transfer vaults.',
+      'Minted SECOND-LIFE-ID attestations at factory QA and sealed every repair or ownership transfer event inside RELIC timestamped Merkle trees.',
     outcome:
-      'Reduced counterfeit dispute volume by 89% while unlocking instant QR verification across global retail partners.',
-    duration: '14-month program',
+      'Cut warranty claim verification from days to seconds while providing auditors with independently verifiable cryptographic export bundles.',
+    duration: '14-month operating profile',
   },
 ];
 
-export const DASHBOARD_TABS = {
+export interface DashboardRow {
+  target: string;
+  state: string;
+  metric: string;
+  severity: 'Critical' | 'High' | 'Active' | 'Clean' | 'Sealed';
+  color: string;
+  detailLabel: string;
+  evidence: string;
+}
+
+export interface DashboardProductTab {
+  id: 'kavach' | 'ai' | 'restovra' | 'id' | 'shelf' | 'relic';
+  label: string;
+  endpoint: string;
+  regionLabel: string;
+  kpiLabel: string;
+  kpiValue: string;
+  secondaryLabel: string;
+  secondaryValue: string;
+  filters: string[];
+  rows: DashboardRow[];
+}
+
+export const DASHBOARD_TABS: Record<DashboardProductTab['id'], DashboardProductTab> = {
+  kavach: {
+    id: 'kavach',
+    label: 'KavachScan',
+    endpoint: 'kavach.pramanixlabs.com/v2/runs',
+    regionLabel: 'Sandbox: EU-WEST · 12 req/s',
+    kpiLabel: 'Assets mapped',
+    kpiValue: '4,820',
+    secondaryLabel: 'Signal accuracy',
+    secondaryValue: '98.8%',
+    filters: ['All', 'Critical', 'High', 'Clean'],
+    rows: [
+      {
+        target: 'api-v2.staging.internal',
+        state: 'Proof attached',
+        metric: 'Critical',
+        severity: 'Critical',
+        color: 'text-coral-reticle',
+        detailLabel: 'Sanitized HTTP reproduction',
+        evidence: 'GET /v2/orders/90412 returned 200 across tenant boundary (missing orgId claim check). Patch PR #418 queued for auto-retest.',
+      },
+      {
+        target: 'auth-callback.app.io',
+        state: 'Proof attached',
+        metric: 'High',
+        severity: 'High',
+        color: 'text-amber-reticle',
+        detailLabel: 'OAuth redirect analysis',
+        evidence: 'Wildcard subdomain accepted in redirect_uri during PKCE exchange. Recommend exact allowlist matching in identity config.',
+      },
+      {
+        target: 'admin-portal.internal',
+        state: 'Fixed · Retested',
+        metric: 'Clean',
+        severity: 'Clean',
+        color: 'text-emerald-pillar',
+        detailLabel: 'Regression verification',
+        evidence: 'Previous SSRF probe blocked with 403 EgressPolicyDenied after merge commit a94d2f1. Signed SOC 2 artifact archived.',
+      },
+      {
+        target: 'edge-cdn.app.io',
+        state: 'Hardened',
+        metric: 'Clean',
+        severity: 'Clean',
+        color: 'text-cyan-glow',
+        detailLabel: 'TLS & header audit',
+        evidence: 'TLS 1.3 enforced, HSTS max-age=63072000, CSP nonce policy valid, GraphQL introspection disabled on public edge.',
+      },
+    ],
+  },
   ai: {
     id: 'ai',
     label: 'Pramanix AI',
     endpoint: 'core.pramanixlabs.com/agents',
+    regionLabel: 'Cluster: Multi-region DAG',
     kpiLabel: 'Active pipelines',
     kpiValue: '48',
-    secondaryLabel: 'Mean latency',
+    secondaryLabel: 'p95 latency',
     secondaryValue: '184ms',
+    filters: ['All', 'Active', 'Sealed'],
     rows: [
-      { target: 'prama-triage-agent', state: 'Verified', metric: '1,420 runs', color: 'text-cyan-glow' },
-      { target: 'restovra-forecast-v2', state: 'Active', metric: '99.2% acc', color: 'text-emerald-pillar' },
-      { target: 'shelf-reorder-sync', state: 'Active', metric: '18 stores', color: 'text-cyan-glow' },
-      { target: 'relic-hash-anchor', state: 'Sealed', metric: '120K proofs', color: 'text-indigo-shader' },
+      {
+        target: 'prama-triage-agent',
+        state: 'Guardrail verified',
+        metric: '1,420 runs',
+        severity: 'Active',
+        color: 'text-cyan-glow',
+        detailLabel: 'Execution trace',
+        evidence: 'Correlated 38 KavachScan payloads against repo ownership graph and opened 6 deduplicated Jira issues with severity rationale.',
+      },
+      {
+        target: 'restovra-forecast-v2',
+        state: 'Running',
+        metric: '94.6% acc',
+        severity: 'Active',
+        color: 'text-emerald-pillar',
+        detailLabel: 'Demand model window',
+        evidence: '7-day rolling forecast updated at 06:00 UTC using POS velocity, weather deltas, and weekend booking reservation density.',
+      },
+      {
+        target: 'shelf-reorder-sync',
+        state: 'Running',
+        metric: '18 stores',
+        severity: 'Active',
+        color: 'text-cyan-glow',
+        detailLabel: 'Dispatch summary',
+        evidence: 'Generated 3 draft vendor purchase orders after SKU velocity breached safety stock threshold (lead time: 48h).',
+      },
+      {
+        target: 'relic-audit-summarizer',
+        state: 'Policy locked',
+        metric: 'ISO · SOC 2',
+        severity: 'Sealed',
+        color: 'text-indigo-shader',
+        detailLabel: 'Deterministic output',
+        evidence: 'Compiled quarterly control evidence packet with zero external egress; signed digest anchored inside RELIC vault.',
+      },
     ],
   },
-  kavach: {
-    id: 'kavach',
-    label: 'KavachScan',
-    endpoint: 'kavach.pramanixlabs.com/live',
-    kpiLabel: 'Assets mapped',
-    kpiValue: '5,240',
-    secondaryLabel: 'Verified accuracy',
-    secondaryValue: '99.4%',
+  restovra: {
+    id: 'restovra',
+    label: 'Restovra',
+    endpoint: 'ops.restovra.app/kds-stream',
+    regionLabel: 'Edge: Sub-second WS sync',
+    kpiLabel: 'Avg ticket time',
+    kpiValue: '6m 42s',
+    secondaryLabel: 'Sync uptime',
+    secondaryValue: '99.7%',
+    filters: ['All', 'Active', 'High', 'Clean'],
     rows: [
-      { target: 'api-v2.client.io', state: 'Proof attached', metric: 'Critical', color: 'text-coral-reticle' },
-      { target: 'staging-admin.client.io', state: 'Fixed · Retested', metric: 'Resolved', color: 'text-emerald-pillar' },
-      { target: 'auth.client.io', state: 'Proof attached', metric: 'High', color: 'text-amber-reticle' },
-      { target: 'edge-cdn.client.io', state: 'Hardened', metric: 'Clean', color: 'text-cyan-glow' },
+      {
+        target: 'station-hot-grill-01',
+        state: 'Peak load',
+        metric: '11 tickets',
+        severity: 'High',
+        color: 'text-amber-reticle',
+        detailLabel: 'Load balancer recommendation',
+        evidence: 'Avg fire time climbed to 8m 15s (+18%). Automatically routing flatbread prep items to secondary deck oven station.',
+      },
+      {
+        target: 'station-cold-bar-02',
+        state: 'On pace',
+        metric: '4 tickets',
+        severity: 'Clean',
+        color: 'text-emerald-pillar',
+        detailLabel: 'Throughput readout',
+        evidence: 'Last 25 orders cleared in 4m 10s median. Zero missed modifier alerts during dinner wave.',
+      },
+      {
+        target: 'qr-table-checkout',
+        state: 'Live syncing',
+        metric: '99.9% ok',
+        severity: 'Active',
+        color: 'text-cyan-glow',
+        detailLabel: 'Split-bill bridge',
+        evidence: 'Instant webhook settlement connected to kitchen print queue and table turnover tracker across 42 dining tables.',
+      },
+      {
+        target: 'prep-depletion-hook',
+        state: 'Synced to Shelf',
+        metric: '2 alerts',
+        severity: 'Active',
+        color: 'text-indigo-shader',
+        detailLabel: 'Cross-product event',
+        evidence: 'Fired real-time stock delta for olive oil (1.8L remaining) and burrata batch #B-44 directly to Pramanix Shelf.',
+      },
     ],
   },
-} as const;
+  id: {
+    id: 'id',
+    label: 'SECOND-LIFE-ID',
+    endpoint: 'id.pramanixlabs.com/passports',
+    regionLabel: 'Schema: EU DPP v1.2',
+    kpiLabel: 'Passports live',
+    kpiValue: '124.8K',
+    secondaryLabel: 'Verify latency',
+    secondaryValue: '1.4s',
+    filters: ['All', 'Sealed', 'Active', 'Clean'],
+    rows: [
+      {
+        target: 'dpp-batch-2026-q4-a',
+        state: 'Anchored',
+        metric: '8,400 IDs',
+        severity: 'Sealed',
+        color: 'text-cyan-glow',
+        detailLabel: 'Attestation signature',
+        evidence: 'Ed25519 batch root signed at factory QA station; QR/NFC payloads validated against counterfeit cloning policy.',
+      },
+      {
+        target: 'transfer-warranty-9104',
+        state: 'Ownership moved',
+        metric: 'Verified',
+        severity: 'Active',
+        color: 'text-emerald-pillar',
+        detailLabel: 'Chain-of-custody event',
+        evidence: 'Secondary resale transfer approved with prior authorized service log intact; zero private buyer PII stored on-chain.',
+      },
+      {
+        target: 'rma-service-node-eu',
+        state: 'Active API',
+        metric: '312 / day',
+        severity: 'Active',
+        color: 'text-indigo-shader',
+        detailLabel: 'Warranty verification',
+        evidence: 'Automated partner check confirmed battery replacement eligibility in 1.2s from NFC serial read.',
+      },
+      {
+        target: 'compliance-export-dpp',
+        state: 'Audit ready',
+        metric: 'Pass',
+        severity: 'Clean',
+        color: 'text-emerald-pillar',
+        detailLabel: 'Material traceability',
+        evidence: 'Recycled alloy %, repairability score, and disposal instructions serialized cleanly for EU regulatory review.',
+      },
+    ],
+  },
+  shelf: {
+    id: 'shelf',
+    label: 'Pramanix Shelf',
+    endpoint: 'shelf.pramanixlabs.com/inventory',
+    regionLabel: 'Sync: 18 active depots',
+    kpiLabel: 'Tracked SKUs',
+    kpiValue: '9,640',
+    secondaryLabel: 'Stock accuracy',
+    secondaryValue: '99.1%',
+    filters: ['All', 'High', 'Active', 'Clean'],
+    rows: [
+      {
+        target: 'sku-dairy-burrata-04',
+        state: 'Expiry warning',
+        metric: '18h left',
+        severity: 'High',
+        color: 'text-amber-reticle',
+        detailLabel: 'Batch alert trigger',
+        evidence: 'Lot #B-44 (14 units, Depot West) approaches use-by window. Recommended priority special pairing in Restovra KDS.',
+      },
+      {
+        target: 'sku-coffee-arabica-kg',
+        state: 'Reorder drafted',
+        metric: 'Low stock',
+        severity: 'High',
+        color: 'text-coral-reticle',
+        detailLabel: 'Velocity threshold',
+        evidence: 'Current cover dropped to 1.6 days against 2-day vendor lead time. Draft PO-2091 awaits manager one-click approval.',
+      },
+      {
+        target: 'depot-central-scan',
+        state: 'Barcode synced',
+        metric: '412 scans',
+        severity: 'Active',
+        color: 'text-cyan-glow',
+        detailLabel: 'Mobile scan queue',
+        evidence: 'Morning goods-in reconciliation completed with 0.2% shrink variance against packing slip manifest.',
+      },
+      {
+        target: 'sku-pack-compost-box',
+        state: 'Healthy cover',
+        metric: '16 days',
+        severity: 'Clean',
+        color: 'text-emerald-pillar',
+        detailLabel: 'Replenishment status',
+        evidence: 'Stock levels balanced across North, Central, and Airport branches with zero overstock risk detected.',
+      },
+    ],
+  },
+  relic: {
+    id: 'relic',
+    label: 'RELIC',
+    endpoint: 'vault.pramanixlabs.com/proofs',
+    regionLabel: 'Cipher: AES-256-GCM · Merkle',
+    kpiLabel: 'Sealed artifacts',
+    kpiValue: '312K',
+    secondaryLabel: 'Integrity checks',
+    secondaryValue: '100%',
+    filters: ['All', 'Sealed', 'Active', 'Clean'],
+    rows: [
+      {
+        target: 'soc2-2026-q4-bundle',
+        state: 'Merkle sealed',
+        metric: 'SHA-256',
+        severity: 'Sealed',
+        color: 'text-cyan-glow',
+        detailLabel: 'Cryptographic digest',
+        evidence: 'Root 0x9f3c...81e4 anchored with RFC 3161 timestamp authority. Independently verifiable via public read endpoint.',
+      },
+      {
+        target: 'iso27001-evidence-pack',
+        state: 'Share link active',
+        metric: 'Read-only',
+        severity: 'Active',
+        color: 'text-indigo-shader',
+        detailLabel: 'Role-scoped access',
+        evidence: 'External assessor token expires in 14 days. Every document download recorded inside immutable access ledger.',
+      },
+      {
+        target: 'kms-key-rotation-eu',
+        state: 'Completed',
+        metric: '90-day cycle',
+        severity: 'Clean',
+        color: 'text-emerald-pillar',
+        detailLabel: 'Envelope encryption',
+        evidence: 'Data encryption keys rotated across 3 availability zones with zero service interruption or re-indexing backlog.',
+      },
+      {
+        target: 'dpp-passport-merkle-log',
+        state: 'Merkle sealed',
+        metric: '124.8K leaf',
+        severity: 'Sealed',
+        color: 'text-cyan-glow',
+        detailLabel: 'Cross-suite bridge',
+        evidence: 'Continuously ingests SECOND-LIFE-ID signed events and outputs compact inclusion proofs for mobile scanners.',
+      },
+    ],
+  },
+};
 
 export const FOOTER_CODE_BLOCKS = {
   left: `class PramanixLabs:

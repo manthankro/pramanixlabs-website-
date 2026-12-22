@@ -97,16 +97,16 @@ export function MeetCoreSection({ onOpenInspector }: MeetCoreSectionProps) {
                     alt=""
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover opacity-80 mix-blend-luminosity transition-transform duration-500 group-hover/core:scale-105"
+                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover/core:scale-105"
                   />
-                  {/* RGB / liquid shift hover distortion overlay */}
+                  {/* Subtle emerald shift hover distortion overlay */}
                   <img
                     src={MEDIA_ASSETS.engineMonolith}
                     alt=""
                     referrerPolicy="no-referrer"
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 mix-blend-screen transition-all duration-300 group-hover/core:translate-x-2 group-hover/core:opacity-35"
-                    style={{ filter: 'hue-rotate(180deg) saturate(1.8)' }}
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 mix-blend-screen transition-all duration-300 group-hover/core:translate-x-2 group-hover/core:opacity-30"
+                    style={{ filter: 'hue-rotate(18deg) saturate(1.4)' }}
                   />
                 </>
               ) : (

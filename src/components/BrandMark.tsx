@@ -56,7 +56,7 @@ export function PillarIcon({
   return (
     <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
       <path d="M14 3V25M3 14H25" stroke="currentColor" strokeWidth="2" />
-      <rect x="10" y="10" width="8" height="8" fill="#0B191B" stroke="currentColor" strokeWidth="2" />
+      <rect x="10" y="10" width="8" height="8" fill="#06090B" stroke="currentColor" strokeWidth="2" />
     </svg>
   );
 }

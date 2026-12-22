@@ -31,7 +31,7 @@ export function SpotlightCard({
     el.style.transform = `perspective(900px) rotateX(${(-ny * tiltStrength).toFixed(2)}deg) rotateY(${(nx * tiltStrength).toFixed(2)}deg)`;
     if (glareRef.current) {
       glareRef.current.style.opacity = '1';
-      glareRef.current.style.background = `radial-gradient(280px circle at ${x}px ${y}px, rgba(255,255,255,0.12), rgba(91,141,239,0.08) 40%, transparent 72%)`;
+      glareRef.current.style.background = `radial-gradient(280px circle at ${x}px ${y}px, rgba(255,255,255,0.12), rgba(16,229,165,0.10) 40%, transparent 72%)`;
     }
   };
 

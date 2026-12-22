@@ -13,6 +13,7 @@ interface CorridorFooterSectionProps {
   onOpenTrial: () => void;
   onOpenBooking: (presetPlan?: string) => void;
   onOpenLegal: (doc: 'terms' | 'privacy' | 'security') => void;
+  onOpenInbox: () => void;
 }
 
 function useLiveTyping(fullText: string, speedMs = 34) {
@@ -58,6 +59,7 @@ export function CorridorFooterSection({
   onOpenTrial,
   onOpenBooking,
   onOpenLegal,
+  onOpenInbox,
 }: CorridorFooterSectionProps) {
   const footerWrapRef = useRef<HTMLDivElement | null>(null);
   const leftCode = useLiveTyping(FOOTER_CODE_BLOCKS.left, 42);
@@ -121,30 +123,30 @@ export function CorridorFooterSection({
         </div>
       </div>
 
-      {/* Wide staggered vertical scan-line gradient curtain transitioning obsidian -> cobalt -> silver-cloud */}
+      {/* Wide staggered vertical scan-line gradient curtain transitioning obsidian -> emerald -> mineral-silver */}
       <div
         className="pointer-events-none flex h-32 w-full items-end gap-[2px] bg-obsidian"
         aria-hidden="true"
       >
         {Array.from({ length: 24 }).map((_, i) => {
           const pct = 52 + ((i * 19) % 48);
-          const alpha = 0.28 + ((i * 13) % 5) * 0.14;
+          const alpha = 0.24 + ((i * 13) % 5) * 0.14;
           return (
             <div
               key={i}
               className="flex-1"
               style={{
                 height: `${pct}%`,
-                background: `linear-gradient(to bottom, #080A0F 0%, rgba(91,141,239,${alpha.toFixed(
+                background: `linear-gradient(to bottom, #06090B 0%, rgba(16,229,165,${alpha.toFixed(
                   2
-                )}) 50%, #E8EEF8 100%)`,
+                )}) 50%, #E5ECE9 100%)`,
               }}
             />
           );
         })}
       </div>
 
-      {/* Bright Architectural Silver-Cloud 3D Wireframe Perspective Tunnel Footer */}
+      {/* Bright Architectural Mineral-Silver 3D Wireframe Perspective Tunnel Footer */}
       <footer
         data-nav-theme="light"
         className="relative overflow-hidden bg-cyan-bright text-obsidian"
@@ -158,10 +160,10 @@ export function CorridorFooterSection({
           aria-hidden="true"
         >
           {/* Main corner vanishing rays */}
-          <line x1="0" y1="0" x2="540" y2="210" stroke="#080A0F" strokeOpacity="0.16" strokeWidth="1.2" />
-          <line x1="1440" y1="0" x2="900" y2="210" stroke="#080A0F" strokeOpacity="0.16" strokeWidth="1.2" />
-          <line x1="0" y1="620" x2="540" y2="410" stroke="#080A0F" strokeOpacity="0.16" strokeWidth="1.2" />
-          <line x1="1440" y1="620" x2="900" y2="410" stroke="#080A0F" strokeOpacity="0.16" strokeWidth="1.2" />
+          <line x1="0" y1="0" x2="540" y2="210" stroke="#06090B" strokeOpacity="0.16" strokeWidth="1.2" />
+          <line x1="1440" y1="0" x2="900" y2="210" stroke="#06090B" strokeOpacity="0.16" strokeWidth="1.2" />
+          <line x1="0" y1="620" x2="540" y2="410" stroke="#06090B" strokeOpacity="0.16" strokeWidth="1.2" />
+          <line x1="1440" y1="620" x2="900" y2="410" stroke="#06090B" strokeOpacity="0.16" strokeWidth="1.2" />
 
           {/* Intermediate tunnel rays for rich depth */}
           {[360, 720, 1080].map((x) => (
@@ -171,8 +173,8 @@ export function CorridorFooterSection({
                 y1="0"
                 x2={540 + (x / 1440) * 360}
                 y2="210"
-                stroke="#2553C7"
-                strokeOpacity="0.1"
+                stroke="#0A6E57"
+                strokeOpacity="0.12"
                 strokeWidth="1"
               />
               <line
@@ -180,8 +182,8 @@ export function CorridorFooterSection({
                 y1="620"
                 x2={540 + (x / 1440) * 360}
                 y2="410"
-                stroke="#2553C7"
-                strokeOpacity="0.1"
+                stroke="#0A6E57"
+                strokeOpacity="0.12"
                 strokeWidth="1"
               />
             </g>
@@ -193,8 +195,8 @@ export function CorridorFooterSection({
                 y1={y}
                 x2="540"
                 y2={210 + (y / 620) * 200}
-                stroke="#2553C7"
-                strokeOpacity="0.1"
+                stroke="#0A6E57"
+                strokeOpacity="0.12"
                 strokeWidth="1"
               />
               <line
@@ -202,8 +204,8 @@ export function CorridorFooterSection({
                 y1={y}
                 x2="900"
                 y2={210 + (y / 620) * 200}
-                stroke="#2553C7"
-                strokeOpacity="0.1"
+                stroke="#0A6E57"
+                strokeOpacity="0.12"
                 strokeWidth="1"
               />
             </g>
@@ -221,7 +223,7 @@ export function CorridorFooterSection({
               y={r.y}
               width={r.w}
               height={r.h}
-              stroke="#2553C7"
+              stroke="#0A6E57"
               strokeOpacity={r.o}
               strokeWidth="1.2"
               className="corridor-draw-rect"
@@ -240,7 +242,7 @@ export function CorridorFooterSection({
 
             <div className="flex flex-col items-center text-center lg:col-span-6">
               <div className="mb-5 flex items-center gap-2.5">
-                <BrandMark className="h-8 w-8" color="#2553C7" />
+                <BrandMark className="h-8 w-8" color="#0A6E57" />
                 <span className="font-display text-xl font-bold tracking-tight text-obsidian">
                   PramanixLabs
                 </span>
@@ -248,7 +250,7 @@ export function CorridorFooterSection({
 
               <h2 className="font-pixel text-[clamp(2.25rem,5vw,4.35rem)] font-bold uppercase leading-[1.02] tracking-tight text-obsidian">
                 <span className="block">ACTIVATE</span>
-                <span className="block text-[#2553C7]">PRAMANIX</span>
+                <span className="block text-[#0A6E57]">PRAMANIX</span>
                 <span className="block">AI</span>
               </h2>
 
@@ -285,7 +287,7 @@ export function CorridorFooterSection({
           {/* Structured Site Directory */}
           <div className="mt-10 grid grid-cols-2 gap-8 border-t border-obsidian/15 pt-10 text-left sm:grid-cols-3 lg:grid-cols-4">
             <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2553C7]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A6E57]">
                 pramanixlabs.com
               </p>
               <p className="mt-2 max-w-[30ch] text-xs leading-relaxed text-obsidian/75">
@@ -300,27 +302,27 @@ export function CorridorFooterSection({
               </h3>
               <ul className="mt-3 space-y-2 text-xs font-semibold text-obsidian/85">
                 <li>
-                  <a href="#products" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#products" className="hover:text-[#0A6E57] hover:underline">
                     Pramanix AI
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#products" className="hover:text-[#0A6E57] hover:underline">
                     KavachScan
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#products" className="hover:text-[#0A6E57] hover:underline">
                     Restovra
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#products" className="hover:text-[#0A6E57] hover:underline">
                     SECOND-LIFE-ID
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#products" className="hover:text-[#0A6E57] hover:underline">
                     Pramanix Shelf &amp; RELIC
                   </a>
                 </li>
@@ -333,27 +335,27 @@ export function CorridorFooterSection({
               </h3>
               <ul className="mt-3 space-y-2 text-xs font-semibold text-obsidian/85">
                 <li>
-                  <a href="#ai-core" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#ai-core" className="hover:text-[#0A6E57] hover:underline">
                     AI Core
                   </a>
                 </li>
                 <li>
-                  <a href="#ecosystem" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#ecosystem" className="hover:text-[#0A6E57] hover:underline">
                     Telemetry Metrics
                   </a>
                 </li>
                 <li>
-                  <a href="#pillars" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#pillars" className="hover:text-[#0A6E57] hover:underline">
                     Build · Secure · Ship
                   </a>
                 </li>
                 <li>
-                  <a href="#platform" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#platform" className="hover:text-[#0A6E57] hover:underline">
                     Live Workspace
                   </a>
                 </li>
                 <li>
-                  <a href="#pricing" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#pricing" className="hover:text-[#0A6E57] hover:underline">
                     Plans &amp; Pricing
                   </a>
                 </li>
@@ -366,12 +368,12 @@ export function CorridorFooterSection({
               </h3>
               <ul className="mt-3 space-y-2 text-xs font-semibold text-obsidian/85">
                 <li>
-                  <a href="#cases" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#cases" className="hover:text-[#0A6E57] hover:underline">
                     Customer Impact
                   </a>
                 </li>
                 <li>
-                  <a href="#faq" className="hover:text-[#2553C7] hover:underline">
+                  <a href="#faq" className="hover:text-[#0A6E57] hover:underline">
                     FAQ
                   </a>
                 </li>
@@ -379,7 +381,7 @@ export function CorridorFooterSection({
                   <button
                     type="button"
                     onClick={() => onOpenLegal('terms')}
-                    className="cursor-pointer hover:text-[#2553C7] hover:underline"
+                    className="cursor-pointer hover:text-[#0A6E57] hover:underline"
                   >
                     Terms of Service
                   </button>
@@ -388,7 +390,7 @@ export function CorridorFooterSection({
                   <button
                     type="button"
                     onClick={() => onOpenLegal('privacy')}
-                    className="cursor-pointer hover:text-[#2553C7] hover:underline"
+                    className="cursor-pointer hover:text-[#0A6E57] hover:underline"
                   >
                     Privacy Policy
                   </button>
@@ -397,9 +399,18 @@ export function CorridorFooterSection({
                   <button
                     type="button"
                     onClick={() => onOpenLegal('security')}
-                    className="cursor-pointer hover:text-[#2553C7] hover:underline"
+                    className="cursor-pointer hover:text-[#0A6E57] hover:underline"
                   >
                     Security Policy
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenInbox}
+                    className="cursor-pointer hover:text-[#0A6E57] hover:underline"
+                  >
+                    Admin Inbox
                   </button>
                 </li>
               </ul>

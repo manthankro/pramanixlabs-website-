@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-const PARTICLE_COUNT = 220;
+const PARTICLE_COUNT = 160;
 
 export function HeroShaderCanvas() {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -59,8 +59,8 @@ export function HeroShaderCanvas() {
       uniforms: {
         uTime: { value: 0 },
         uMouse: { value: new THREE.Vector2(0, 0) },
-        uColorA: { value: new THREE.Color('#5B8DEF') },
-        uColorB: { value: new THREE.Color('#22B8A6') },
+        uColorA: { value: new THREE.Color('#10E5A5') },
+        uColorB: { value: new THREE.Color('#22D3EE') },
       },
       vertexShader: `
         uniform float uTime;
@@ -96,9 +96,9 @@ export function HeroShaderCanvas() {
     // Interactive floating particle constellation
     const positions = new Float32Array(PARTICLE_COUNT * 3);
     const colors = new Float32Array(PARTICLE_COUNT * 3);
-    const cobalt = new THREE.Color('#5B8DEF');
-    const teal = new THREE.Color('#22B8A6');
-    const titanium = new THREE.Color('#E2E8F5');
+    const cobalt = new THREE.Color('#10E5A5');
+    const teal = new THREE.Color('#22D3EE');
+    const titanium = new THREE.Color('#E5ECE9');
     const _col = new THREE.Color();
 
     for (let i = 0; i < PARTICLE_COUNT; i++) {

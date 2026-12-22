@@ -22,7 +22,7 @@ export function FaqSection() {
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-10 xl:px-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <PixelScannerHeading barColor="#5B8DEF">
+            <PixelScannerHeading barColor="#10E5A5">
               <p className="mb-3 font-mono text-xs text-cyan-glow">FAQ</p>
               <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.025em] text-white">
                 Questions teams ask before going live.

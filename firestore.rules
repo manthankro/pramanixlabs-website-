@@ -1,0 +1,163 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Shared Hardened Primitives
+    // ------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdminEmail() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'avinashlonkar48@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedAdminEmail() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidEmailStr(value) {
+      return value is string &&
+        value.size() >= 5 &&
+        value.size() <= 160 &&
+        value.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$');
+    }
+
+    function isValidDomainStr(value) {
+      return value is string &&
+        value.size() >= 4 &&
+        value.size() <= 253 &&
+        value.matches('^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$');
+    }
+
+    // ------------------------------------------------------------------
+    // Entity Validation Blueprints (verbatim from firebase-blueprint.json)
+    // ------------------------------------------------------------------
+    function isValidBookingScope(scope) {
+      return scope in [
+        'Pramanix AI Suite',
+        'KavachScan',
+        'Restovra',
+        'SECOND-LIFE-ID',
+        'Pramanix Shelf',
+        'RELIC',
+        'Starter Plan',
+        'Growth Plan',
+        'Enterprise Plan',
+        'Pramanix Support'
+      ];
+    }
+
+    function isValidBookingCreate(data) {
+      return data.keys().hasAll(['name', 'email', 'company', 'scope', 'mode', 'referenceId', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['name', 'email', 'company', 'scope', 'mode', 'referenceId', 'status', 'createdAt']) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+        isValidEmailStr(data.email) &&
+        data.company is string && data.company.size() >= 2 && data.company.size() <= 120 &&
+        isValidBookingScope(data.scope) &&
+        data.mode in ['trial', 'demo'] &&
+        data.referenceId is string && data.referenceId.size() == 10 && data.referenceId.matches('^PMX-[0-9]{6}$') &&
+        data.status == 'new' &&
+        data.createdAt == request.time;
+    }
+
+    function isValidBookingUpdate(data) {
+      return data.keys().hasAll(['name', 'email', 'company', 'scope', 'mode', 'referenceId', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'email', 'company', 'scope', 'mode', 'referenceId', 'status', 'createdAt', 'updatedAt']) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+        isValidEmailStr(data.email) &&
+        data.company is string && data.company.size() >= 2 && data.company.size() <= 120 &&
+        isValidBookingScope(data.scope) &&
+        data.mode in ['trial', 'demo'] &&
+        data.referenceId is string && data.referenceId.size() == 10 && data.referenceId.matches('^PMX-[0-9]{6}$') &&
+        data.status in ['new', 'contacted', 'archived'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidNewsletterSubscriber(data) {
+      return data.keys().hasAll(['email', 'source', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'source', 'createdAt']) &&
+        isValidEmailStr(data.email) &&
+        data.source in ['newsletter_bar', 'footer_cta'] &&
+        data.createdAt == request.time;
+    }
+
+    function isValidExposureCheck(data) {
+      return data.keys().hasAll(['domain', 'subdomainsCount', 'exposedCount', 'cveCount', 'createdAt']) &&
+        data.keys().hasOnly(['domain', 'subdomainsCount', 'exposedCount', 'cveCount', 'createdAt']) &&
+        isValidDomainStr(data.domain) &&
+        data.subdomainsCount is int && data.subdomainsCount >= 0 && data.subdomainsCount <= 500 &&
+        data.exposedCount is int && data.exposedCount >= 0 && data.exposedCount <= 100 &&
+        data.cveCount is int && data.cveCount >= 0 && data.cveCount <= 100 &&
+        data.createdAt == request.time;
+    }
+
+    // ------------------------------------------------------------------
+    // Collection Rules
+    // ------------------------------------------------------------------
+
+    // Demo & pilot booking requests (write-only public intake, admin triage)
+    match /bookings/{bookingId} {
+      allow create: if isValidId(bookingId) && isValidBookingCreate(incoming());
+      allow get: if isSignedIn() && isValidId(bookingId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(bookingId) &&
+        isValidBookingUpdate(incoming()) &&
+        isAdmin() &&
+        existing().status != 'archived' &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isSignedIn() && isValidId(bookingId) && isAdmin();
+    }
+
+    // Newsletter & early access email signups (write-only public intake, admin read/delete)
+    match /newsletterSubscribers/{subscriberId} {
+      allow create: if isValidId(subscriberId) && isValidNewsletterSubscriber(incoming());
+      allow get: if isSignedIn() && isValidId(subscriberId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(subscriberId) && isAdmin();
+    }
+
+    // Passive KavachScan preview request logs (write-only public intake, admin read/delete)
+    match /exposureChecks/{checkId} {
+      allow create: if isValidId(checkId) && isValidExposureCheck(incoming());
+      allow get: if isSignedIn() && isValidId(checkId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(checkId) && isAdmin();
+    }
+
+    // Out-of-band administrator registry (no client writes permitted)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

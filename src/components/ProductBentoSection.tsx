@@ -65,7 +65,7 @@ export function ProductBentoSection({ onSelectProduct }: ProductBentoSectionProp
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         {/* Headline revealed via horizontal pixelated scanner wipe */}
-        <PixelScannerHeading className="mb-16 max-w-3xl" barColor="#5B8DEF">
+        <PixelScannerHeading className="mb-16 max-w-3xl" barColor="#10E5A5">
           <p className="mb-3 font-mono text-xs text-indigo-shader">Ecosystem suite</p>
           <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-medium leading-[1.04] tracking-[-0.03em] text-white">
             Six products. One unified <span className="text-cyan-glow">PramanixLabs</span> stack.

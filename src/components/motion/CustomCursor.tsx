@@ -64,10 +64,10 @@ export function CustomCursor() {
         height: size,
         opacity: visible ? 1 : 0,
         backgroundColor: label
-          ? 'rgba(91, 141, 239, 0.92)'
+          ? 'rgba(16, 229, 165, 0.94)'
           : interactive
-            ? 'rgba(91, 141, 239, 0.14)'
-            : 'rgba(91, 141, 239, 0.08)',
+            ? 'rgba(16, 229, 165, 0.14)'
+            : 'rgba(16, 229, 165, 0.08)',
       }}
       transition={{ type: 'spring', stiffness: 420, damping: 28, mass: 0.4 }}
     >

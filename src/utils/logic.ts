@@ -34,9 +34,27 @@ export interface ExposurePreviewReport {
 
 export type BillingCycle = 'annual' | 'monthly';
 
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const DOMAIN_PATTERN =
+  /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/;
+export const BOOKING_REF_PATTERN = /^PMX-[0-9]{6}$/;
+
+export const BOOKING_SCOPES = [
+  'Pramanix AI Suite',
+  'KavachScan',
+  'Restovra',
+  'SECOND-LIFE-ID',
+  'Pramanix Shelf',
+  'RELIC',
+  'Starter Plan',
+  'Growth Plan',
+  'Enterprise Plan',
+  'Pramanix Support',
+] as const;
+
 export function validateEmail(email: string): boolean {
   const trimmed = email.trim();
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+  return trimmed.length >= 5 && trimmed.length <= 160 && EMAIL_PATTERN.test(trimmed);
 }
 
 export function validateNewsletterEmail(email: string): {
@@ -68,15 +86,17 @@ export function validateBookingForm(input: {
   company: string;
 }): BookingValidationResult {
   const errors: BookingValidationResult['errors'] = {};
+  const trimmedName = input.name.trim();
+  const trimmedCompany = input.company.trim();
 
-  if (input.name.trim().length < 2) {
-    errors.name = 'Please enter your full name.';
+  if (trimmedName.length < 2 || trimmedName.length > 100) {
+    errors.name = 'Please enter your full name (2–100 characters).';
   }
   if (!validateEmail(input.email)) {
     errors.email = 'Please enter a valid work email address.';
   }
-  if (input.company.trim().length < 2) {
-    errors.company = 'Please enter your organization name.';
+  if (trimmedCompany.length < 2 || trimmedCompany.length > 120) {
+    errors.company = 'Please enter your organization name (2–120 characters).';
   }
 
   return {
@@ -103,8 +123,7 @@ export function normalizeAndValidateDomain(raw: string): ExposureCheckValidation
     };
   }
 
-  const domainRegex = /^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))+$/;
-  if (!domainRegex.test(cleaned) || cleaned.length > 253) {
+  if (!DOMAIN_PATTERN.test(cleaned) || cleaned.length < 4 || cleaned.length > 253) {
     return {
       valid: false,
       normalizedDomain: cleaned,
@@ -127,7 +146,10 @@ function hashDomain(domain: string): number {
   return Math.abs(hash);
 }
 
-export function buildExposurePreview(domain: string, timestamp = 'December 2026'): ExposurePreviewReport {
+export function buildExposurePreview(
+  domain: string,
+  timestamp = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+): ExposurePreviewReport {
   const seed = hashDomain(domain);
   const subdomainsDiscovered = 14 + (seed % 42);
   const exposedServices = 3 + (seed % 5);
@@ -225,5 +247,39 @@ export function shouldSkipPreloader(search: string, prefersReducedMotion: boolea
 export function stepOdometerIndex(current: number, length: number, delta = 1): number {
   if (length <= 0) return 0;
   return (current + delta + length) % length;
+}
+
+export interface FilterableDashboardRow {
+  target: string;
+  state: string;
+  metric: string;
+  severity: string;
+  evidence: string;
+}
+
+export function filterDashboardRows<T extends FilterableDashboardRow>(
+  rows: readonly T[],
+  filter: string,
+  searchQuery: string
+): T[] {
+  const normalizedFilter = filter.trim().toLowerCase();
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  return rows.filter((row) => {
+    const matchesFilter =
+      !normalizedFilter ||
+      normalizedFilter === 'all' ||
+      row.severity.toLowerCase() === normalizedFilter ||
+      row.state.toLowerCase().includes(normalizedFilter);
+
+    const matchesQuery =
+      !normalizedQuery ||
+      row.target.toLowerCase().includes(normalizedQuery) ||
+      row.state.toLowerCase().includes(normalizedQuery) ||
+      row.metric.toLowerCase().includes(normalizedQuery) ||
+      row.evidence.toLowerCase().includes(normalizedQuery);
+
+    return matchesFilter && matchesQuery;
+  });
 }
 

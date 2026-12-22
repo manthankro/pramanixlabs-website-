@@ -106,3 +106,27 @@ test('stepOdometerIndex loops cleanly through stat stops', () => {
   assert.equal(stepOdometerIndex(4, 5, 1), 0);
   assert.equal(stepOdometerIndex(0, 5, -1), 4);
 });
+
+test('filterDashboardRows filters by severity and search query', async () => {
+  const { filterDashboardRows } = await import('./logic');
+  const rows = [
+    {
+      target: 'api-v2.example.io',
+      state: 'Proof attached',
+      metric: 'Critical',
+      severity: 'Critical',
+      evidence: 'BOLA on /v2/orders/{id}',
+    },
+    {
+      target: 'edge-cdn.example.io',
+      state: 'Hardened',
+      metric: 'Clean',
+      severity: 'Clean',
+      evidence: 'TLS 1.3 and strict HSTS verified',
+    },
+  ];
+  assert.equal(filterDashboardRows(rows, 'all', '').length, 2);
+  assert.equal(filterDashboardRows(rows, 'critical', '').length, 1);
+  assert.equal(filterDashboardRows(rows, 'all', 'hsts')[0]?.target, 'edge-cdn.example.io');
+  assert.equal(filterDashboardRows(rows, 'high', '').length, 0);
+});

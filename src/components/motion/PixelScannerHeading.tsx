@@ -10,7 +10,7 @@ interface PixelScannerHeadingProps {
 export function PixelScannerHeading({
   children,
   className = '',
-  barColor = '#5B8DEF',
+  barColor = '#10E5A5',
 }: PixelScannerHeadingProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);

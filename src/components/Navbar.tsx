@@ -11,6 +11,7 @@ interface NavbarProps {
   onOpenBooking: (presetPlan?: string) => void;
   onOpenTrial: () => void;
   onOpenExposureCheck: () => void;
+  onOpenInbox: () => void;
 }
 
 const NAV_LINKS = [
@@ -28,6 +29,7 @@ export function Navbar({
   onOpenBooking,
   onOpenTrial,
   onOpenExposureCheck,
+  onOpenInbox,
 }: NavbarProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -76,7 +78,7 @@ export function Navbar({
               isLight ? 'text-white' : 'text-obsidian'
             }`}
           >
-            <BrandMark className="h-5 w-5" color={isLight ? '#5B8DEF' : '#2553C7'} />
+            <BrandMark className="h-5 w-5" color={isLight ? '#10E5A5' : '#0A6E57'} />
             <span>PramanixLabs</span>
           </a>
 
@@ -88,7 +90,7 @@ export function Navbar({
                 className={`shrink-0 whitespace-nowrap font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow ${
                   isLight
                     ? 'text-slate-300 hover:text-cyan-glow'
-                    : 'text-obsidian/70 hover:text-[#2553C7]'
+                    : 'text-obsidian/70 hover:text-[#0A6E57]'
                 }`}
               >
                 {link.label}
@@ -121,7 +123,7 @@ export function Navbar({
               className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 font-mono text-[11px] font-bold tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow ${
                 isLight
                   ? 'bg-cyan-glow text-obsidian hover:bg-white'
-                  : 'bg-obsidian text-cyan-ice hover:bg-[#2553C7] hover:text-white'
+                  : 'bg-obsidian text-cyan-ice hover:bg-[#0A6E57] hover:text-white'
               }`}
             >
               <span>MENU</span>
@@ -137,7 +139,7 @@ export function Navbar({
             <div
               className="h-full origin-left transition-transform duration-150"
               style={{
-                backgroundColor: isLight ? '#5B8DEF' : '#2553C7',
+                backgroundColor: isLight ? '#10E5A5' : '#0A6E57',
                 transform: `scaleX(${scrollProgress})`,
               }}
             />
@@ -168,7 +170,7 @@ export function Navbar({
             {/* Overlay top bar */}
             <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <BrandMark className="h-6 w-6" color="#5B8DEF" />
+                <BrandMark className="h-6 w-6" color="#10E5A5" />
                 <span className="font-display text-lg font-semibold tracking-tight text-white">
                   PramanixLabs
                 </span>
@@ -251,6 +253,16 @@ export function Navbar({
                       className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-cyan-glow/45 px-5 font-mono text-xs font-semibold text-cyan-ice hover:bg-cyan-glow/15"
                     >
                       <span>KavachScan Preview</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        onOpenInbox();
+                      }}
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-obsidian-border px-5 font-mono text-xs font-semibold text-slate-300 hover:border-cyan-glow/50 hover:text-cyan-glow"
+                    >
+                      <span>Admin Inbox</span>
                     </button>
                   </div>
                 </div>
