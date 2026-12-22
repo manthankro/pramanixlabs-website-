@@ -1,0 +1,6 @@
+{
+  "name": "Pramanix Labs",
+  "description": "Autonomous offensive security and continuous penetration testing by Pramanix Labs. Validate real exploitability with proof-of-exploit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
