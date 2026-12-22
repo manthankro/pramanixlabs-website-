@@ -19,6 +19,8 @@ import { CorridorFooterSection } from './components/CorridorFooterSection';
 import { FloatingEdgeWidgets } from './components/FloatingEdgeWidgets';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/motion/CustomCursor';
+import { SpectacleFX } from './components/motion/SpectacleFX';
+import { KineticRibbon } from './components/motion/KineticRibbon';
 import { AdminInboxModal } from './components/AdminInboxModal';
 import {
   BookingModal,
@@ -98,6 +100,26 @@ export default function App() {
     };
   }, []);
 
+  // Sync dynamic canonical URL and og:url to the current origin + pathname
+  useEffect(() => {
+    const href = `${window.location.origin}${window.location.pathname}`;
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = href;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = href;
+  }, []);
+
   const openTrial = (presetPlan?: string) =>
     setBookingState({ open: true, mode: 'trial', presetPlan });
   const openDemo = (presetPlan?: string) =>
@@ -106,7 +128,14 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-obsidian text-white">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-cyan-glow focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-obsidian"
+        >
+          Skip to main content
+        </a>
         <Preloader />
+        <SpectacleFX />
         <CustomCursor />
 
         <Navbar
@@ -123,17 +152,35 @@ export default function App() {
           onOpenSupport={() => openDemo('Pramanix Support')}
         />
 
-        <main>
+        <main id="main-content" tabIndex={-1} className="outline-none">
           <HeroSection
             onOpenTrial={() => openTrial('Pramanix AI Suite')}
             onOpenExposureCheck={() => setExposureOpen(true)}
           />
           <NewsletterBar />
           <FramedCarouselSection />
+          <KineticRibbon
+            phrases={['AUTONOMOUS AI', 'PROOF-BACKED', 'ZERO NOISE', 'CONTINUOUS']}
+            accent="emerald"
+          />
           <MeetCoreSection onOpenInspector={() => setInspectorOpen(true)} />
           <EcosystemStatsSection />
           <StickyPillarsSection />
           <PlatformMockupSection />
+          <KineticRibbon
+            phrases={[
+              'KAVACH SCAN',
+              'SENTINEL',
+              'TRACE',
+              'BLACKBOX',
+              'SECOND LIFE ID',
+              'RELIC',
+              'RESTOVRA',
+              'PRAMANIX AI',
+            ]}
+            accent="cyan"
+            reverse
+          />
           <ProductBentoSection onSelectProduct={(p) => setSelectedProduct(p)} />
           <PricingSection onSelectPlan={(presetPlan) => openDemo(presetPlan)} />
           <CaseStudiesSection onSelectCaseStudy={(study) => setSelectedCaseStudy(study)} />
@@ -156,7 +203,7 @@ export default function App() {
         <ExposureCheckModal
           open={exposureOpen}
           onClose={() => setExposureOpen(false)}
-          onStartTrial={() => openTrial('KavachScan')}
+          onStartTrial={() => openTrial('Kavach Scan')}
         />
         <EngineDrawer open={inspectorOpen} onClose={() => setInspectorOpen(false)} />
         <ProductModal

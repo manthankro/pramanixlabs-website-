@@ -34,12 +34,18 @@ export function CustomCursor() {
       setLabel(null);
       setInteractive(false);
     };
+    const onPointerDown = () => {
+      setLabel(null);
+      setInteractive(false);
+    };
 
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('pointerleave', onLeave);
     return () => {
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('pointerleave', onLeave);
     };

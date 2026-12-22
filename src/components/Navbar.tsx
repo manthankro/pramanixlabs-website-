@@ -66,7 +66,7 @@ export function Navbar({
       <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6">
         <div
           data-nav-state={theme}
-          className={`pointer-events-auto relative mx-auto flex h-13 max-w-[1140px] items-center justify-between gap-4 overflow-hidden rounded-full border pl-5 pr-2 backdrop-blur-md transition-colors duration-300 ${
+          className={`pointer-events-auto relative mx-auto flex h-13 max-w-[1140px] items-center justify-between gap-2 overflow-hidden rounded-full border pl-4 pr-1.5 backdrop-blur-md transition-colors duration-300 sm:gap-4 sm:pl-5 sm:pr-2 ${
             isLight
               ? 'border-cyan-glow/30 bg-obsidian/94 text-cyan-ice shadow-[0_14px_38px_rgba(8,10,15,0.28)]'
               : 'border-obsidian/10 bg-cyan-ice/94 text-obsidian shadow-[0_14px_38px_rgba(0,0,0,0.45)]'
@@ -214,7 +214,7 @@ export function Navbar({
 
               <div className="flex flex-col justify-between gap-8 lg:col-span-5">
                 <div>
-                  <p className="mb-4 font-mono text-xs text-slate-muted">Product Suite</p>
+                  <p className="mb-4 font-mono text-xs text-slate-muted">Project Portfolio</p>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {PRAMANIX_PRODUCTS.map((p) => (
                       <a
@@ -252,7 +252,7 @@ export function Navbar({
                       }}
                       className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-cyan-glow/45 px-5 font-mono text-xs font-semibold text-cyan-ice hover:bg-cyan-glow/15"
                     >
-                      <span>KavachScan Preview</span>
+                      <span>Live Domain Check</span>
                     </button>
                     <button
                       type="button"

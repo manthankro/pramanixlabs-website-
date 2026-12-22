@@ -19,8 +19,8 @@ const PRODUCT_ORDER: DashboardProductTab['id'][] = [
   'ai',
   'restovra',
   'id',
-  'shelf',
   'relic',
+  'sentinel',
 ];
 
 export function PlatformMockupSection() {
@@ -84,7 +84,7 @@ export function PlatformMockupSection() {
     <section
       id="platform"
       ref={sectionRef}
-      aria-label="Interactive 6-product live workspace"
+      aria-label="Illustrative project scope preview"
       data-nav-theme="dark"
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
@@ -111,16 +111,16 @@ export function PlatformMockupSection() {
         <div className="mb-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <PixelScannerHeading barColor="#10E5A5">
             <p className="mb-3 font-mono text-xs text-cyan-glow">
-              Interactive workspace · 6 products
+              Interactive preview · Illustrative workflows
             </p>
             <h2 className="max-w-2xl text-balance font-display text-[clamp(2rem,3.8vw,3.3rem)] font-medium leading-[1.06] tracking-[-0.025em] text-white">
-              One command surface across every PramanixLabs module.
+              Inspect how Pramanix Labs projects are scoped.
             </h2>
           </PixelScannerHeading>
 
           <p className="max-w-[40ch] text-sm leading-relaxed text-slate-300">
-            Switch products, filter findings, search targets, and expand any row to inspect the
-            underlying proof or execution trace.
+            Switch projects, filter items, search checks, and expand any row to inspect scope notes
+            and focus areas (illustrative preview — not live customer metrics).
           </p>
         </div>
 
@@ -128,7 +128,7 @@ export function PlatformMockupSection() {
         <div
           role="tablist"
           aria-label="Switch dashboard product"
-          className="mb-8 flex flex-wrap gap-1.5 rounded-2xl border border-obsidian-border bg-obsidian/90 p-1.5 lg:inline-flex lg:rounded-full"
+          className="mb-8 flex max-w-full flex-nowrap gap-1.5 overflow-x-auto rounded-full border border-obsidian-border bg-obsidian/90 p-1.5 [scrollbar-width:none] lg:inline-flex lg:flex-wrap [&::-webkit-scrollbar]:hidden"
         >
           {PRODUCT_ORDER.map((tabKey) => {
             const tab = DASHBOARD_TABS[tabKey];
@@ -174,7 +174,7 @@ export function PlatformMockupSection() {
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-obsidian-border pb-3 text-xs">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-cyan-glow">
                     <span>{data.label}</span>
-                    <span aria-hidden="true" className="text-slate-600">
+                    <span aria-hidden="true" className="hidden text-slate-600 sm:inline">
                       /
                     </span>
                     <span className="hidden text-slate-muted sm:inline">{data.endpoint}</span>
@@ -295,9 +295,9 @@ export function PlatformMockupSection() {
                       {/* Expandable Rows Table */}
                       <div className="overflow-hidden rounded-lg border border-obsidian-border bg-obsidian-soft">
                         <div className="grid grid-cols-12 border-b border-obsidian-border px-4 py-2.5 text-[11px] font-medium text-slate-muted">
-                          <span className="col-span-6">Target / Pipeline</span>
-                          <span className="col-span-3">Status</span>
-                          <span className="col-span-3 text-right">Signal</span>
+                          <span className="col-span-8 sm:col-span-6">Target / Pipeline</span>
+                          <span className="col-span-3 hidden sm:block">Status</span>
+                          <span className="col-span-4 text-right sm:col-span-3">Signal</span>
                         </div>
                         <div className="divide-y divide-obsidian-border/70">
                           {visibleRows.length === 0 ? (
@@ -317,7 +317,7 @@ export function PlatformMockupSection() {
                                     }
                                     className="grid w-full cursor-pointer grid-cols-12 items-center px-4 py-3 text-left text-xs transition-colors hover:bg-white/[0.04]"
                                   >
-                                    <span className="col-span-6 flex items-center gap-2 truncate font-mono text-white">
+                                    <span className="col-span-8 flex items-center gap-2 truncate font-mono text-white sm:col-span-6">
                                       <ChevronDown
                                         className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-200 ${
                                           isExpanded ? 'rotate-180 text-cyan-glow' : ''
@@ -326,11 +326,11 @@ export function PlatformMockupSection() {
                                       />
                                       <span className="truncate">{row.target}</span>
                                     </span>
-                                    <span className="col-span-3 truncate text-slate-300">
+                                    <span className="col-span-3 hidden truncate text-slate-300 sm:block">
                                       {row.state}
                                     </span>
                                     <span
-                                      className={`col-span-3 text-right font-medium ${row.color}`}
+                                      className={`col-span-4 text-right font-medium sm:col-span-3 ${row.color}`}
                                     >
                                       {row.metric}
                                     </span>

@@ -130,3 +130,32 @@ test('filterDashboardRows filters by severity and search query', async () => {
   assert.equal(filterDashboardRows(rows, 'all', 'hsts')[0]?.target, 'edge-cdn.example.io');
   assert.equal(filterDashboardRows(rows, 'high', '').length, 0);
 });
+
+test('PRAMANIX_PRODUCTS contains exact 8 official projects with honest statuses', async () => {
+  const { PRAMANIX_PRODUCTS } = await import('../data/content');
+  const { BOOKING_SCOPES } = await import('./logic');
+
+  assert.equal(PRAMANIX_PRODUCTS.length, 8);
+  const byName = new Map(PRAMANIX_PRODUCTS.map((p) => [p.name, p]));
+
+  assert.equal(byName.get('Sentinel')?.status, 'UPCOMING');
+  assert.equal(byName.get('Trace')?.status, 'UPCOMING');
+  assert.equal(byName.get('Blackbox')?.status, 'UPCOMING');
+  assert.equal(byName.get('Kavach Scan')?.status, 'LIVE SOON');
+  assert.equal(byName.get('Kavach Scan')?.featured, true);
+  assert.equal(byName.get('Second Life ID')?.status, 'IN DEVELOPMENT');
+  assert.equal(byName.get('Relic')?.status, 'IN DEVELOPMENT');
+  assert.equal(byName.get('Restovra')?.status, 'IN DEVELOPMENT');
+  assert.equal(byName.get('Pramanix AI')?.status, 'PUBLIC REPOSITORY');
+
+  assert.equal(byName.has('Pramanix Shelf'), false);
+  assert.equal(byName.has('Restrova'), false);
+
+  for (const product of PRAMANIX_PRODUCTS) {
+    assert.ok(
+      (BOOKING_SCOPES as readonly string[]).includes(product.name),
+      `Expected BOOKING_SCOPES to include ${product.name}`
+    );
+    assert.equal(product.repoUrl, undefined);
+  }
+});

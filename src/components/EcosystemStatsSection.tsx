@@ -127,8 +127,8 @@ export function EcosystemStatsSection() {
             </h2>
           </PixelScannerHeading>
           <p className="max-w-[44ch] text-sm leading-relaxed text-obsidian/75">
-            Reference engineering metrics unifying Pramanix AI, KavachScan, Restovra,
-            SECOND-LIFE-ID, Pramanix Shelf, and RELIC.
+            Portfolio overview across Sentinel, Trace, Blackbox, Kavach Scan, Second Life ID,
+            Relic, Restovra, and Pramanix AI.
           </p>
         </div>
 
@@ -157,7 +157,12 @@ export function EcosystemStatsSection() {
           </div>
 
           {/* Card 2: Left-edge vertical ruler + scrolling odometer pixel numbers (99.4%) */}
-          <div className="stat-bento-card relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl border border-obsidian-border bg-obsidian p-8 pl-14 text-white md:col-span-7">
+          <div className="stat-bento-card holo-beam-card relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl border border-obsidian-border bg-obsidian p-8 pl-14 text-white md:col-span-7">
+            {/* Shimmering diagonal energy sheen */}
+            <div
+              className="animate-energy-sheen pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-cyan-glow/12 to-transparent"
+              aria-hidden="true"
+            />
             {/* Left-edge vertical ruler */}
             <div
               className="pointer-events-none absolute inset-y-4 left-3 flex flex-col justify-between"
@@ -216,6 +221,14 @@ export function EcosystemStatsSection() {
               <div className="absolute inset-6 rounded-full border border-cyan-glow/30" />
               <div className="absolute inset-12 rounded-full border border-cyan-glow/40" />
               <div className="animate-sonar absolute inset-4 rounded-full border border-cyan-glow/60" />
+              {/* Live spinning conic radar sweep beam */}
+              <div
+                className="animate-radar-spin absolute inset-0 rounded-full opacity-55"
+                style={{
+                  background:
+                    'conic-gradient(from 0deg, transparent 0deg 285deg, rgba(16,229,165,0.42) 358deg, transparent 360deg)',
+                }}
+              />
               <div
                 className="absolute left-8 top-10 h-2 w-2 rounded-full bg-cyan-glow"
                 style={{ animation: 'floatDot 3.2s ease-in-out infinite' }}
@@ -253,7 +266,7 @@ export function EcosystemStatsSection() {
               <p className="text-sm font-semibold text-obsidian">
                 Sealed records &amp; audit proofs
               </p>
-              <p className="mt-1 text-xs text-obsidian/70">Cryptographically anchored in RELIC</p>
+              <p className="mt-1 text-xs text-obsidian/70">Provenance &amp; recovery evidence focus</p>
             </div>
 
             <div className="relative z-10 mt-12">
@@ -270,9 +283,9 @@ export function EcosystemStatsSection() {
           <div className="stat-bento-card relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-xl border border-cyan-glow/25 bg-[#e3ebe8] p-8 text-obsidian md:col-span-4">
             <div className="relative z-10">
               <p className="text-sm font-semibold text-obsidian">
-                Passports &amp; live orders synced
+                Security, identity &amp; recovery
               </p>
-              <p className="mt-1 text-xs text-obsidian/75">Restovra · SECOND-LIFE-ID · Shelf</p>
+              <p className="mt-1 text-xs text-obsidian/75">Kavach Scan · Second Life ID · Restovra</p>
             </div>
 
             {/* 12x6 matrix of donut nodes */}

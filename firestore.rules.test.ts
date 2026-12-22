@@ -6,12 +6,16 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DOMAIN_RE = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/;
 const REF_RE = /^PMX-[0-9]{6}$/;
 const BOOKING_SCOPES = new Set([
+  'Kavach Scan',
+  'Sentinel',
+  'Trace',
+  'Blackbox',
+  'Second Life ID',
+  'Relic',
+  'Restovra',
+  'Pramanix AI',
   'Pramanix AI Suite',
   'KavachScan',
-  'Restovra',
-  'SECOND-LIFE-ID',
-  'Pramanix Shelf',
-  'RELIC',
   'Starter Plan',
   'Growth Plan',
   'Enterprise Plan',

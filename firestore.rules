@@ -59,12 +59,16 @@ service cloud.firestore {
     // ------------------------------------------------------------------
     function isValidBookingScope(scope) {
       return scope in [
+        'Kavach Scan',
+        'Sentinel',
+        'Trace',
+        'Blackbox',
+        'Second Life ID',
+        'Relic',
+        'Restovra',
+        'Pramanix AI',
         'Pramanix AI Suite',
         'KavachScan',
-        'Restovra',
-        'SECOND-LIFE-ID',
-        'Pramanix Shelf',
-        'RELIC',
         'Starter Plan',
         'Growth Plan',
         'Enterprise Plan',

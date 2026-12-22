@@ -40,7 +40,7 @@ export function NewsletterBar() {
             PramanixLabs releases &amp; early access
           </p>
           <p className="mt-1 text-xs text-slate-muted">
-            Product changelogs across Pramanix AI, KavachScan, Restovra, and SECOND-LIFE-ID.
+            Updates across Kavach Scan, Second Life ID, Relic, Restovra, and Pramanix AI.
           </p>
         </div>
 

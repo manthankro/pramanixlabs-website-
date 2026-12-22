@@ -34,6 +34,19 @@ export function MeetCoreSection({ onOpenInspector }: MeetCoreSectionProps) {
             scrub: true,
           },
         });
+        gsap.from('.core-tile', {
+          scale: 0.82,
+          y: 22,
+          duration: 0.55,
+          stagger: { amount: 0.32, from: 'center' },
+          ease: 'back.out(1.7)',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 92%',
+            once: true,
+          },
+        });
       });
       return () => mm.revert();
     },
@@ -81,6 +94,15 @@ export function MeetCoreSection({ onOpenInspector }: MeetCoreSectionProps) {
           className="relative mx-auto overflow-hidden rounded-xl border border-obsidian/15 bg-cyan-ice/60 p-4 sm:p-6"
           style={{ perspective: '1200px' }}
         >
+          {/* Rotating cyber orbital rings framing the monolith */}
+          <div
+            className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center"
+            aria-hidden="true"
+          >
+            <div className="animate-orbit-slow h-[420px] w-[420px] rounded-full border-2 border-dashed border-[#0A6E57]/45 sm:h-[540px] sm:w-[540px]" />
+            <div className="animate-orbit-reverse absolute h-[320px] w-[320px] rounded-full border border-cyan-glow/60 sm:h-[410px] sm:w-[410px]" />
+          </div>
+
           {/* 3D Visor / Monolith Silhouette behind tiles */}
           <div
             className="pointer-events-none absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-out"
@@ -125,7 +147,7 @@ export function MeetCoreSection({ onOpenInspector }: MeetCoreSectionProps) {
               return (
                 <div
                   key={`${letter}-${idx}`}
-                  className="flex aspect-square items-center justify-center rounded-xl border border-obsidian/10 bg-cyan-ice/45 backdrop-blur-[2px] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-cyan-glow/40 hover:bg-white/75"
+                  className="core-tile flex aspect-square items-center justify-center rounded-xl border border-obsidian/10 bg-cyan-ice/45 backdrop-blur-[2px] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-cyan-glow/70 hover:bg-white/85 hover:shadow-[0_12px_28px_rgba(16,229,165,0.22)]"
                 >
                   <span
                     className={`font-pixel text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none ${
@@ -148,9 +170,9 @@ export function MeetCoreSection({ onOpenInspector }: MeetCoreSectionProps) {
             </h2>
           </div>
           <p className="max-w-[54ch] text-sm leading-relaxed text-obsidian/80 md:col-span-5 md:text-base">
-            One autonomous reasoning core connecting KavachScan security validation, Restovra
-            operations, SECOND-LIFE-ID provenance, Pramanix Shelf telemetry, and RELIC archival
-            proofs into a single fast, observable layer.
+            Focused software initiatives spanning Kavach Scan website security, Sentinel AI agent
+            policy control, Restovra backup recovery assurance, Second Life ID, Relic, Trace,
+            Blackbox, and the Pramanix AI engineering workspace.
           </p>
         </div>
       </div>

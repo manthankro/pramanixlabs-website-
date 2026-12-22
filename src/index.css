@@ -381,6 +381,169 @@
   }
 }
 
+/* Cinema optical film grain overlay */
+.cinema-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 4px 4px;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+/* Rotating holographic conic border beam */
+@property --beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes beamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.holo-beam-card {
+  position: relative;
+}
+
+.holo-beam-card::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 240deg,
+    rgba(16, 229, 165, 0.92) 295deg,
+    rgba(34, 211, 238, 0.92) 330deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: beamSpin 4.2s linear infinite;
+}
+
+.holo-beam-card:hover::after,
+.holo-beam-card:focus-visible::after {
+  opacity: 1;
+}
+
+.holo-beam-always::after {
+  opacity: 0.85;
+}
+
+/* Vertical laser sweep line across cards and hero */
+@keyframes laserSweepY {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.animate-laser-sweep-y {
+  animation: laserSweepY 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Radar sweep rotation */
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-spin {
+  animation: radarSpin 4.8s linear infinite;
+}
+
+/* Slow counter-orbit ring */
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpinSlow 22s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinSlow 16s linear infinite reverse;
+}
+
+/* Infinite rushing 3D tunnel rings in footer */
+@keyframes tunnelRush {
+  0% {
+    transform: scale(0.18);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-tunnel-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tunnelRush 5.2s cubic-bezier(0.28, 0.05, 0.72, 0.95) infinite;
+}
+
+/* Equalizer aurora wave on vertical curtain transition bars */
+@keyframes curtainWave {
+  0%, 100% {
+    transform: scaleY(0.88);
+  }
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+
+.animate-curtain-bar {
+  transform-origin: bottom;
+  animation: curtainWave 3.2s ease-in-out infinite;
+}
+
+/* Shimmering energy sheen sweep across hero & dashboard */
+@keyframes energySheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-energy-sheen {
+  animation: energySheen 6.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .chroma-glitch,
@@ -388,7 +551,15 @@
   .animate-sonar,
   .animate-corridor,
   .animate-cursor,
-  .animate-scanner-bar {
+  .animate-scanner-bar,
+  .animate-laser-sweep-y,
+  .animate-radar-spin,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-tunnel-ring,
+  .animate-curtain-bar,
+  .animate-energy-sheen,
+  .holo-beam-card::after {
     animation: none !important;
   }
   html {

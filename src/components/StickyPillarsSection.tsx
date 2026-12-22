@@ -55,7 +55,7 @@ export function StickyPillarsSection() {
             className="pointer-events-none absolute -top-6 left-64 h-20 w-40 rounded-full bg-[#10E5A5]/32 blur-2xl"
             aria-hidden="true"
           />
-          <div className="relative z-10 flex flex-wrap items-center gap-2">
+          <div className="relative z-10 flex flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] sm:flex-wrap [&::-webkit-scrollbar]:hidden">
           {STICKY_PILLARS.map((p) => {
             const active = activeId === p.id;
             return (
@@ -63,7 +63,7 @@ export function StickyPillarsSection() {
                 key={p.id}
                 type="button"
                 onClick={() => scrollToPillar(p.id)}
-                className={`relative min-h-[40px] cursor-pointer whitespace-nowrap rounded-full border border-obsidian-border px-5 py-1.5 font-pixel text-xs font-bold transition-colors ${
+                className={`relative min-h-[38px] shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-obsidian-border px-3.5 py-1.5 font-pixel text-[10.5px] font-bold transition-colors sm:min-h-[40px] sm:px-5 sm:text-xs ${
                   active ? 'text-obsidian' : 'bg-obsidian-card text-slate-muted hover:text-white'
                 }`}
               >

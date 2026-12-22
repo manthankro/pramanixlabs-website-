@@ -40,12 +40,16 @@ export const DOMAIN_PATTERN =
 export const BOOKING_REF_PATTERN = /^PMX-[0-9]{6}$/;
 
 export const BOOKING_SCOPES = [
+  'Kavach Scan',
+  'Sentinel',
+  'Trace',
+  'Blackbox',
+  'Second Life ID',
+  'Relic',
+  'Restovra',
+  'Pramanix AI',
   'Pramanix AI Suite',
   'KavachScan',
-  'Restovra',
-  'SECOND-LIFE-ID',
-  'Pramanix Shelf',
-  'RELIC',
   'Starter Plan',
   'Growth Plan',
   'Enterprise Plan',

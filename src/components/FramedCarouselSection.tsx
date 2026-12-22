@@ -39,7 +39,7 @@ export function FramedCarouselSection() {
       >
         <p className="text-emerald-pillar/75">✓ 127 CHECKS VERIFIED</p>
         <p>RISK_SCORE: VALIDATED</p>
-        <p className="text-slate-600">× 0 FALSE POSITIVES</p>
+        <p className="text-slate-600">× NOISE FILTERED</p>
       </div>
       <div
         className="pointer-events-none absolute bottom-8 left-6 hidden font-mono text-[9.5px] leading-tight text-slate-500/65 lg:block"

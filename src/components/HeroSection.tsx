@@ -3,10 +3,10 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Shield } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { CLIENT_NAMES, MEDIA_ASSETS } from '../data/content';
-import { HeroShaderCanvas } from './motion/HeroShaderCanvas';
+import { HeroScanOverlay } from './motion/HeroScanOverlay';
 import { Magnetic } from './motion/Magnetic';
-import { ScrambleText } from './motion/ScrambleText';
 import { SplitButton } from './SplitButton';
 import { VelocityMarquee } from './motion/VelocityMarquee';
 
@@ -20,16 +20,72 @@ interface HeroSectionProps {
 const MOSAIC_COLS = 36;
 const MOSAIC_ROWS = 4;
 
+const ALERT_TAGS = [
+  { id: 'xss', label: 'XSS IN API', top: '62%', left: '8%', patchedAfter: false },
+  { id: 'token', label: 'LEAKED TOKEN', top: '76%', left: '22%', patchedAfter: true },
+  { id: 'auth', label: 'AUTH BYPASS', top: '54%', left: '34%', patchedAfter: false },
+  { id: 'bucket', label: 'OPEN BUCKET', top: '68%', left: '48%', patchedAfter: true },
+  { id: 'tls', label: 'STALE TLS CERT', top: '58%', left: '61%', patchedAfter: false },
+  { id: 'shadow', label: 'SHADOW SUBDOMAIN', top: '74%', left: '54%', patchedAfter: true },
+];
+
+const CONSOLE_SNIPPET = `hello(you) {
+  this.is
+  pramanix.labs();
+  print('Welcome');
+}
+
+we_are (
+  autonomous_engineers
+)
+
+// VALIDATING
+validate(target) {
+  map
+    .the_surface();
+  test
+    .the_gaps();
+  if (proof.is_real()) {
+    flags
+      .turn_red();
+  }
+  calm = false;
+}`;
+
+const DOT_MATRIX = [
+  '····■■·■■■■■■■■····',
+  '··■■■■■··■■■■■·····',
+  '·····■■■■■■■■······',
+  '··■■■·■■■··········',
+  '··■■··■■■■■■■■·····',
+];
+
 export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [imgFailed, setImgFailed] = useState(false);
-  const [tick, setTick] = useState(0);
+  const [cycle, setCycle] = useState(0);
+  const [typedLen, setTypedLen] = useState(110);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-    const id = window.setInterval(() => setTick((t) => t + 1), 1800);
-    return () => window.clearInterval(id);
+    if (prefersReduced) {
+      setTypedLen(CONSOLE_SNIPPET.length);
+      return;
+    }
+
+    const cycleId = window.setInterval(() => setCycle((c) => c + 1), 2600);
+
+    let len = 110;
+    const typeId = window.setInterval(() => {
+      len += 2;
+      if (len > CONSOLE_SNIPPET.length + 60) len = 60;
+      setTypedLen(Math.min(len, CONSOLE_SNIPPET.length));
+    }, 45);
+
+    return () => {
+      window.clearInterval(cycleId);
+      window.clearInterval(typeId);
+    };
   }, []);
 
   useGSAP(
@@ -37,27 +93,27 @@ export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionPro
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.from('.hero-reveal-line', {
-          yPercent: 112,
+          yPercent: 108,
           opacity: 0,
-          duration: 0.95,
-          stagger: 0.1,
+          duration: 0.9,
+          stagger: 0.09,
           ease: 'power4.out',
           clearProps: 'transform',
         });
 
         gsap.from('.hero-fade-in', {
-          y: 22,
+          y: 18,
           opacity: 0,
-          duration: 0.85,
+          duration: 0.78,
           stagger: 0.08,
-          delay: 0.25,
+          delay: 0.2,
           ease: 'power3.out',
           clearProps: 'transform',
         });
 
         gsap.to('.hero-parallax-img', {
-          yPercent: 14,
-          scale: 1.09,
+          yPercent: 12,
+          scale: 1.07,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -77,106 +133,140 @@ export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionPro
     for (let r = 0; r < MOSAIC_ROWS; r++) {
       for (let c = 0; c < MOSAIC_COLS; c++) {
         const seed = Math.abs(Math.sin(r * 19.31 + c * 7.13) * 10000) % 1;
-        const threshold = r === 0 ? 0.18 : r === 1 ? 0.42 : r === 2 ? 0.68 : 0.92;
+        const threshold = r === 0 ? 0.16 : r === 1 ? 0.42 : r === 2 ? 0.7 : 0.94;
         items.push({ row: r, col: c, threshold, seed });
       }
     }
     return items;
   }, []);
 
+  // Rotate which 2-3 alert chips are visible over the cityscape
+  const visibleAlerts = useMemo(() => {
+    return ALERT_TAGS.filter((_, idx) => (idx + cycle) % 3 !== 0);
+  }, [cycle]);
+
+  const typedLines = CONSOLE_SNIPPET.slice(0, typedLen).split('\n');
+
   return (
     <section
       id="top"
       ref={sectionRef}
       data-nav-theme="dark"
-      className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden bg-obsidian pt-20"
+      className="relative flex min-h-[94vh] flex-col justify-between overflow-hidden bg-[#061113] pt-20"
     >
-      {/* Background image + subtle aurora + Three.js interactive WebGL shader */}
+      {/* Clean Ethiack-style full-bleed night cityscape + CRT vertical scan-lines + pixelated scan blocks */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {!imgFailed ? (
           <img
             src={MEDIA_ASSETS.heroCity}
-            alt="Night cityscape representing the PramanixLabs studio and digital infrastructure"
+            alt="Night cityscape representing PramanixLabs offensive security and digital infrastructure"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="hero-parallax-img h-full w-full object-cover object-center opacity-35 grayscale-[0.6] brightness-[0.72] will-change-transform"
+            className="hero-parallax-img h-full w-full object-cover object-center opacity-70 saturate-[0.75] contrast-[1.08] brightness-[0.82] will-change-transform"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-obsidian via-obsidian-soft to-obsidian">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#061113] via-[#0c1f22] to-[#06090b]">
             <Shield className="h-32 w-32 text-cyan-glow/15" />
           </div>
         )}
 
-        {/* Ambient aurora glow */}
+        {/* Deep emerald-teal atmospheric tint matching Ethiack editorial mood */}
+        <div className="absolute inset-0 bg-[#081a1d]/52 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#061113]/82 via-[#061113]/20 to-[#06090B]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061113]/60 via-transparent to-[#061113]/72" />
+
+        {/* Signature fine vertical CRT scan-line louvers across entire photo */}
+        <div className="crt-vertical-scanlines absolute inset-0 opacity-90" />
+
+        {/* Animated pixelated block scan overlay (NO wireframe spiderwebs) */}
+        <HeroScanOverlay />
+
+        {/* Soft slow vertical scanner sheen */}
         <div
-          className="animate-aurora absolute -top-24 left-1/4 h-[440px] w-[640px] rounded-full bg-cyan-glow/20 blur-[120px]"
+          className="animate-laser-sweep-y absolute inset-x-0 top-0 h-[90px] bg-gradient-to-b from-transparent via-cyan-glow/12 to-transparent"
           aria-hidden="true"
         />
-        <div
-          className="animate-aurora absolute bottom-12 right-1/6 h-[320px] w-[460px] rounded-full bg-emerald-pillar/14 blur-[110px]"
-          style={{ animationDelay: '-6s' }}
-          aria-hidden="true"
-        />
-
-        {/* Three.js WebGL interactive shader ribbon & particle constellation */}
-        <HeroShaderCanvas />
-
-        <div className="crt-vertical-scanlines absolute inset-0" />
-        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/75 via-obsidian/28 to-obsidian" />
-        <div className="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-obsidian/15 to-obsidian/65" />
       </div>
 
-      {/* Main focal anchor row (no backdrop-blur over active WebGL canvas) */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-6 py-20 lg:px-14 xl:px-20 lg:py-24">
-        <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div
-            className="pointer-events-none absolute -top-8 left-0 hidden h-5 w-5 border-t border-l border-cyan-glow/60 lg:block"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-8 right-0 hidden h-5 w-5 border-r border-b border-cyan-glow/60 lg:block"
-            aria-hidden="true"
-          />
+      {/* Subtle right-side Ethiack-style Console.log live code column on wide desktops */}
+      <aside
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 bottom-0 z-[15] hidden w-[296px] flex-col border-l border-cyan-glow/15 bg-[#050d0f]/78 pl-5 pr-14 pt-24 pb-10 font-mono text-[11px] leading-[1.6] text-slate-300/80 backdrop-blur-[2px] xl:flex"
+      >
+        <div className="mb-4 flex items-center justify-between border-b border-cyan-glow/20 pb-2 text-[10px]">
+          <span className="border-b border-cyan-glow pb-1 font-semibold text-cyan-glow">
+            Console.log
+          </span>
+          <span className="text-slate-500">live</span>
+        </div>
 
+        {/* Dot-matrix banner */}
+        <div className="mb-5 space-y-[3px] text-[8px] leading-none tracking-[0.2em] text-cyan-glow/90">
+          {DOT_MATRIX.map((row, idx) => (
+            <div key={idx}>{row}</div>
+          ))}
+        </div>
+
+        {/* Numbered live-typing code block */}
+        <div className="flex-1 overflow-hidden">
+          {typedLines.map((line, i) => {
+            const isComment = line.trim().startsWith('//');
+            const isAccent =
+              line.includes('pramanix') ||
+              line.includes('proof') ||
+              line.includes('validate') ||
+              line.includes('autonomous');
+            return (
+              <div key={i} className="flex gap-3">
+                <span className="w-5 shrink-0 select-none text-right text-[10px] text-slate-600 tabular-nums">
+                  {String(i + 1).padStart(3, '0')}
+                </span>
+                <span
+                  className={
+                    isComment
+                      ? 'text-slate-500'
+                      : line.includes('turn_red')
+                        ? 'text-coral-reticle'
+                        : isAccent
+                          ? 'text-cyan-glow'
+                          : 'text-slate-300'
+                  }
+                >
+                  {line || '\u00A0'}
+                  {i === typedLines.length - 1 && (
+                    <span className="animate-cursor ml-0.5 inline-block h-3 w-1.5 bg-cyan-glow align-middle" />
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </aside>
+
+      {/* Top architectural copy row (exact Ethiack composition: big green headline left, copy + buttons right) */}
+      <div className="relative z-10 mx-auto mt-8 w-full max-w-[1440px] px-6 pt-8 pb-20 lg:mt-12 lg:px-14 xl:pr-[320px]">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <h1 className="max-w-2xl text-balance font-display text-[clamp(2.65rem,5.5vw,4.85rem)] font-medium leading-[1.02] tracking-[-0.03em] text-white">
+            <h1 className="max-w-xl font-display text-[clamp(2.75rem,5.4vw,4.7rem)] font-medium leading-[1.03] tracking-[-0.03em] text-cyan-glow">
               <span className="block overflow-hidden pb-1">
                 <span className="hero-reveal-line block">AI Offensive Security.</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="hero-reveal-line block bg-gradient-to-r from-cyan-glow via-[#6FF7C9] to-emerald-pillar bg-clip-text text-transparent">
-                  Built, Proven.
-                </span>
+                <span className="hero-reveal-line block text-[#7FFAD2]">Proven, Continuous.</span>
               </span>
             </h1>
-            <p className="hero-fade-in mt-5 font-pixel text-xs tracking-wider text-cyan-ice/80 sm:text-sm">
-              <ScrambleText text="BUILD // SECURE // SHIP // SCALE" speedMs={24} />
-            </p>
-            {/* Subtle monospace signal markers echoing live reference */}
-            <div className="hero-fade-in mt-6 hidden flex-wrap items-center gap-3 font-mono text-[10px] text-slate-400 lg:flex" aria-hidden="true">
-              <span className="rounded-sm border border-obsidian-border bg-obsidian/70 px-2 py-0.5 text-coral-reticle">
-                risk_detected!
-              </span>
-              <span className="rounded-sm border border-obsidian-border bg-obsidian/70 px-2 py-0.5 text-emerald-pillar">
-                proof_verified ✓
-              </span>
-              <span className="rounded-sm border border-obsidian-border bg-obsidian/70 px-2 py-0.5 text-cyan-glow">
-                p95_latency: 184ms
-              </span>
-            </div>
           </div>
 
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <p className="hero-fade-in max-w-[54ch] text-base leading-[1.65] text-slate-200 lg:text-[17px]">
-              PramanixLabs builds autonomous AI software, continuous security validation, and
-              verifiable identity infrastructure. Every product ships with proof-backed reliability
-              across <strong className="font-semibold text-white">Pramanix AI</strong>,{' '}
-              <strong className="font-semibold text-white">KavachScan</strong>, and our ecosystem
-              suite.
+          <div className="flex flex-col gap-6 lg:col-span-5 lg:pt-2">
+            <p className="hero-fade-in max-w-[46ch] text-[15px] leading-[1.65] text-slate-200/95 lg:text-base">
+              Annual audits give you a static snapshot. PramanixLabs continuously validates live
+              exposure across <strong className="font-semibold text-white">Pramanix AI</strong> and{' '}
+              <strong className="font-semibold text-white">KavachScan</strong>—delivering proof of
+              what matters first.
             </p>
 
-            <div className="hero-fade-in flex flex-wrap items-center gap-4">
-              <Magnetic strength={0.24}>
+            <div className="hero-fade-in flex flex-wrap items-center gap-3.5">
+              <Magnetic strength={0.22}>
                 <SplitButton
                   label="Start Free Trial"
                   icon="plus"
@@ -186,9 +276,9 @@ export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionPro
                 />
               </Magnetic>
 
-              <Magnetic strength={0.2}>
+              <Magnetic strength={0.18}>
                 <SplitButton
-                  label="KavachScan Preview"
+                  label="Live Domain Check"
                   icon="arrow"
                   variant="accent"
                   cursorLabel="SCAN"
@@ -200,10 +290,44 @@ export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionPro
         </div>
       </div>
 
+      {/* Live animated floating vulnerability alert tags drifting over the cityscape */}
+      <div
+        className="pointer-events-none relative z-10 hidden h-36 w-full sm:block lg:h-44"
+        aria-hidden="true"
+      >
+        <AnimatePresence>
+          {visibleAlerts.map((tag) => {
+            const isPatched = tag.patchedAfter && cycle % 2 === 0;
+            return (
+              <motion.div
+                key={`${tag.id}-${isPatched ? 'ok' : 'alert'}`}
+                initial={{ opacity: 0, y: 12, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.94 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                style={{ left: tag.left, top: `calc(${tag.top} - 50%)` }}
+                className={`absolute inline-flex items-center gap-2 rounded-[3px] px-3 py-1 font-mono text-[10.5px] font-bold tracking-wider shadow-[0_8px_24px_rgba(0,0,0,0.55)] ${
+                  isPatched
+                    ? 'border border-cyan-glow/60 bg-cyan-glow/95 text-obsidian'
+                    : 'border border-[#ff5b6e]/80 bg-[#dc2638] text-white'
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    isPatched ? 'bg-obsidian' : 'animate-pulse bg-white'
+                  }`}
+                />
+                <span>{isPatched ? `${tag.label} · VERIFIED` : tag.label}</span>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+
       {/* Bottom animated dithered pixel-mosaic dissolve into obsidian */}
-      <div className="relative z-10 w-full">
+      <div className="relative z-10 w-full xl:pr-[290px]">
         <div
-          className="pointer-events-none grid h-20 w-full sm:h-24"
+          className="pointer-events-none grid h-16 w-full sm:h-20"
           style={{
             gridTemplateColumns: `repeat(${MOSAIC_COLS}, minmax(0, 1fr))`,
             gridTemplateRows: `repeat(${MOSAIC_ROWS}, minmax(0, 1fr))`,
@@ -211,15 +335,15 @@ export function HeroSection({ onOpenTrial, onOpenExposureCheck }: HeroSectionPro
           aria-hidden="true"
         >
           {mosaicBlocks.map((b) => {
-            const shimmer = (b.col + b.row + tick) % 13 === 0 ? 0.14 : 0;
+            const shimmer = (b.col + b.row + cycle) % 13 === 0 ? 0.14 : 0;
             const active = b.seed < b.threshold + shimmer;
-            const isSpark = b.row < 2 && (b.col * 7 + tick * 3) % 41 === 0;
+            const isSpark = b.row < 2 && (b.col * 7 + cycle * 3) % 41 === 0;
             return (
               <div
                 key={`${b.row}-${b.col}`}
                 className="transition-opacity duration-700"
                 style={{
-                  backgroundColor: isSpark ? 'rgba(16, 229, 165, 0.52)' : '#06090B',
+                  backgroundColor: isSpark ? 'rgba(16, 229, 165, 0.55)' : '#06090B',
                   opacity: isSpark ? 0.9 : active ? 1 : 0,
                 }}
               />

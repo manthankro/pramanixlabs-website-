@@ -99,7 +99,7 @@ export function CorridorFooterSection({
         className="relative z-10 mx-auto flex max-w-[1440px] flex-col items-center px-6 pt-24 pb-16 text-center lg:px-10"
       >
         <div
-          className="mb-6 inline-flex rotate-1 items-center gap-1 rounded-sm border border-cyan-glow/40 bg-obsidian-soft px-4 py-2 font-mono text-xs font-medium text-cyan-glow shadow-xl sm:text-sm"
+          className="holo-beam-card holo-beam-always mb-6 inline-flex rotate-1 items-center gap-1 rounded-sm border border-cyan-glow/40 bg-obsidian-soft px-4 py-2 font-mono text-xs font-medium text-cyan-glow shadow-xl sm:text-sm"
           aria-hidden="true"
         >
           <span>signup(datetime.now());</span>
@@ -130,13 +130,14 @@ export function CorridorFooterSection({
       >
         {Array.from({ length: 24 }).map((_, i) => {
           const pct = 52 + ((i * 19) % 48);
-          const alpha = 0.24 + ((i * 13) % 5) * 0.14;
+          const alpha = 0.28 + ((i * 13) % 5) * 0.14;
           return (
             <div
               key={i}
-              className="flex-1"
+              className="animate-curtain-bar flex-1"
               style={{
                 height: `${pct}%`,
+                animationDelay: `${(i * 0.18) % 2.4}s`,
                 background: `linear-gradient(to bottom, #06090B 0%, rgba(16,229,165,${alpha.toFixed(
                   2
                 )}) 50%, #E5ECE9 100%)`,
@@ -229,6 +230,21 @@ export function CorridorFooterSection({
               className="corridor-draw-rect"
             />
           ))}
+
+          {/* Infinite rushing 3D tunnel depth rings emerging from vanishing point */}
+          {[0, 1.04, 2.08, 3.12, 4.16].map((delay) => (
+            <rect
+              key={`rush-${delay}`}
+              x="120"
+              y="40"
+              width="1200"
+              height="540"
+              stroke="#0A6E57"
+              strokeWidth="2"
+              style={{ animationDelay: `${delay}s` }}
+              className="animate-tunnel-ring"
+            />
+          ))}
         </svg>
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-6 py-20 lg:px-16 lg:py-24 xl:px-20">
@@ -240,15 +256,20 @@ export function CorridorFooterSection({
               </code>
             </pre>
 
-            <div className="flex flex-col items-center text-center lg:col-span-6">
-              <div className="mb-5 flex items-center gap-2.5">
+            <div className="relative flex flex-col items-center text-center lg:col-span-6">
+              {/* Rotating holographic reticle halo behind giant footer headline */}
+              <div
+                aria-hidden="true"
+                className="animate-orbit-slow pointer-events-none absolute -top-10 h-64 w-64 rounded-full border border-dashed border-[#0A6E57]/30 sm:h-80 sm:w-80"
+              />
+              <div className="relative z-10 mb-5 flex items-center gap-2.5">
                 <BrandMark className="h-8 w-8" color="#0A6E57" />
                 <span className="font-display text-xl font-bold tracking-tight text-obsidian">
                   PramanixLabs
                 </span>
               </div>
 
-              <h2 className="font-pixel text-[clamp(2.25rem,5vw,4.35rem)] font-bold uppercase leading-[1.02] tracking-tight text-obsidian">
+              <h2 className="relative z-10 font-pixel text-[clamp(2.25rem,5vw,4.35rem)] font-bold uppercase leading-[1.02] tracking-tight text-obsidian">
                 <span className="block">ACTIVATE</span>
                 <span className="block text-[#0A6E57]">PRAMANIX</span>
                 <span className="block">AI</span>
@@ -298,9 +319,14 @@ export function CorridorFooterSection({
 
             <div>
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-obsidian/60">
-                Products
+                Projects
               </h3>
-              <ul className="mt-3 space-y-2 text-xs font-semibold text-obsidian/85">
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-semibold text-obsidian/85">
+                <li>
+                  <a href="#products" className="hover:text-[#0A6E57] hover:underline">
+                    Kavach Scan
+                  </a>
+                </li>
                 <li>
                   <a href="#products" className="hover:text-[#0A6E57] hover:underline">
                     Pramanix AI
@@ -308,7 +334,12 @@ export function CorridorFooterSection({
                 </li>
                 <li>
                   <a href="#products" className="hover:text-[#0A6E57] hover:underline">
-                    KavachScan
+                    Second Life ID
+                  </a>
+                </li>
+                <li>
+                  <a href="#products" className="hover:text-[#0A6E57] hover:underline">
+                    Relic
                   </a>
                 </li>
                 <li>
@@ -318,12 +349,17 @@ export function CorridorFooterSection({
                 </li>
                 <li>
                   <a href="#products" className="hover:text-[#0A6E57] hover:underline">
-                    SECOND-LIFE-ID
+                    Sentinel
                   </a>
                 </li>
                 <li>
                   <a href="#products" className="hover:text-[#0A6E57] hover:underline">
-                    Pramanix Shelf &amp; RELIC
+                    Trace
+                  </a>
+                </li>
+                <li>
+                  <a href="#products" className="hover:text-[#0A6E57] hover:underline">
+                    Blackbox
                   </a>
                 </li>
               </ul>
