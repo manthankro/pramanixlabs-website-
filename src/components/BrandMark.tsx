@@ -6,23 +6,12 @@ export function BrandMark({
   color?: string;
 }) {
   return (
-    <svg
-      viewBox="0 0 28 28"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
+    <img
+      src="/pramanixlabs-mark.jpeg"
+      alt="Pramanix Labs mark"
+      className={`${className} rounded-[24%] object-cover`}
       aria-hidden="true"
-    >
-      <rect x="2" y="2" width="6" height="6" fill={color} />
-      <rect x="9" y="2" width="6" height="6" fill={color} />
-      <rect x="16" y="2" width="6" height="6" fill={color} />
-      <rect x="2" y="9" width="6" height="6" fill={color} />
-      <rect x="16" y="9" width="6" height="6" fill={color} opacity="0.9" />
-      <rect x="2" y="16" width="6" height="6" fill={color} />
-      <rect x="9" y="16" width="6" height="6" fill={color} opacity="0.9" />
-      <rect x="2" y="23" width="6" height="3" fill={color} />
-      <rect x="20" y="20" width="6" height="6" fill={color} opacity="0.45" />
-    </svg>
+    />
   );
 }
 

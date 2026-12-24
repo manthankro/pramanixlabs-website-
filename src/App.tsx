@@ -15,6 +15,8 @@ import { ProductBentoSection } from './components/ProductBentoSection';
 import { PricingSection } from './components/PricingSection';
 import { CaseStudiesSection } from './components/CaseStudiesSection';
 import { FaqSection } from './components/FaqSection';
+import { FounderSection } from './components/FounderSection';
+import { ServicesSection } from './components/ServicesSection';
 import { CorridorFooterSection } from './components/CorridorFooterSection';
 import { FloatingEdgeWidgets } from './components/FloatingEdgeWidgets';
 import { Preloader } from './components/Preloader';
@@ -72,6 +74,30 @@ export default function App() {
     };
   }, []);
 
+  // Shared scroll choreography for the page's section rhythm. Individual
+  // components keep their own richer interactions; this adds a restrained
+  // entrance to sections without duplicating their internal animation.
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const sections = gsap.utils.toArray<HTMLElement>('main > section:not(#top)');
+      sections.forEach((section) => {
+        gsap.fromTo(section, { opacity: 0.72, y: 20 }, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
   // Dynamically invert top pill navbar and floating edge widgets based on underlying section theme
   useEffect(() => {
     const themedSections = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-theme]'));
@@ -127,7 +153,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-obsidian text-white">
+      <div className="min-h-screen overflow-x-clip bg-obsidian text-white">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-cyan-glow focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-obsidian"
@@ -142,53 +168,26 @@ export default function App() {
           theme={navTheme}
           onOpenBooking={openDemo}
           onOpenTrial={() => openTrial('Pramanix AI Suite')}
-          onOpenExposureCheck={() => setExposureOpen(true)}
           onOpenInbox={() => setInboxOpen(true)}
         />
 
         <FloatingEdgeWidgets
           theme={edgeTheme}
-          onOpenLegal={(doc) => setLegalDoc(doc)}
           onOpenSupport={() => openDemo('Pramanix Support')}
         />
 
         <main id="main-content" tabIndex={-1} className="outline-none">
           <HeroSection
-            onOpenTrial={() => openTrial('Pramanix AI Suite')}
-            onOpenExposureCheck={() => setExposureOpen(true)}
+            onOpenTrial={() => openDemo('Custom project inquiry')}
           />
-          <NewsletterBar />
-          <FramedCarouselSection />
-          <KineticRibbon
-            phrases={['AUTONOMOUS AI', 'PROOF-BACKED', 'ZERO NOISE', 'CONTINUOUS']}
-            accent="emerald"
-          />
-          <MeetCoreSection onOpenInspector={() => setInspectorOpen(true)} />
-          <EcosystemStatsSection />
-          <StickyPillarsSection />
-          <PlatformMockupSection />
-          <KineticRibbon
-            phrases={[
-              'KAVACH SCAN',
-              'SENTINEL',
-              'TRACE',
-              'BLACKBOX',
-              'SECOND LIFE ID',
-              'RELIC',
-              'RESTOVRA',
-              'PRAMANIX AI',
-            ]}
-            accent="cyan"
-            reverse
-          />
+          <ServicesSection />
           <ProductBentoSection onSelectProduct={(p) => setSelectedProduct(p)} />
           <PricingSection onSelectPlan={(presetPlan) => openDemo(presetPlan)} />
-          <CaseStudiesSection onSelectCaseStudy={(study) => setSelectedCaseStudy(study)} />
+          <FounderSection />
           <FaqSection />
         </main>
 
         <CorridorFooterSection
-          onOpenTrial={() => openTrial('Pramanix AI Suite')}
           onOpenBooking={openDemo}
           onOpenLegal={(doc) => setLegalDoc(doc)}
           onOpenInbox={() => setInboxOpen(true)}

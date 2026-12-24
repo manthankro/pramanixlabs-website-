@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { FOOTER_CODE_BLOCKS } from '../data/content';
 import { BrandMark } from './BrandMark';
 import { Magnetic } from './motion/Magnetic';
 import { SplitButton } from './SplitButton';
@@ -10,60 +9,17 @@ import { SplitButton } from './SplitButton';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface CorridorFooterSectionProps {
-  onOpenTrial: () => void;
   onOpenBooking: (presetPlan?: string) => void;
   onOpenLegal: (doc: 'terms' | 'privacy' | 'security') => void;
   onOpenInbox: () => void;
 }
 
-function useLiveTyping(fullText: string, speedMs = 34) {
-  const initialLen = Math.floor(fullText.length * 0.62);
-  const [len, setLen] = useState(initialLen);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setLen(fullText.length);
-      return;
-    }
-
-    let current = initialLen;
-    let direction: 'type' | 'pause' = 'type';
-    let pauseCount = 0;
-
-    const id = window.setInterval(() => {
-      if (direction === 'type') {
-        current += 2;
-        if (current >= fullText.length) {
-          current = fullText.length;
-          direction = 'pause';
-          pauseCount = 0;
-        }
-        setLen(current);
-      } else {
-        pauseCount += 1;
-        if (pauseCount > 85) {
-          current = Math.floor(fullText.length * 0.25);
-          direction = 'type';
-        }
-      }
-    }, speedMs);
-
-    return () => window.clearInterval(id);
-  }, [fullText, speedMs, initialLen]);
-
-  return fullText.slice(0, len);
-}
-
 export function CorridorFooterSection({
-  onOpenTrial,
   onOpenBooking,
   onOpenLegal,
   onOpenInbox,
 }: CorridorFooterSectionProps) {
   const footerWrapRef = useRef<HTMLDivElement | null>(null);
-  const leftCode = useLiveTyping(FOOTER_CODE_BLOCKS.left, 42);
-  const rightCode = useLiveTyping(FOOTER_CODE_BLOCKS.right, 48);
 
   useGSAP(
     () => {
@@ -93,36 +49,6 @@ export function CorridorFooterSection({
 
   return (
     <div ref={footerWrapRef} className="relative overflow-x-clip bg-obsidian">
-      {/* Pre-footer dark section with tilted floating code pill */}
-      <div
-        data-nav-theme="dark"
-        className="relative z-10 mx-auto flex max-w-[1440px] flex-col items-center px-6 pt-24 pb-16 text-center lg:px-10"
-      >
-        <div
-          className="holo-beam-card holo-beam-always mb-6 inline-flex rotate-1 items-center gap-1 rounded-sm border border-cyan-glow/40 bg-obsidian-soft px-4 py-2 font-mono text-xs font-medium text-cyan-glow shadow-xl sm:text-sm"
-          aria-hidden="true"
-        >
-          <span>signup(datetime.now());</span>
-          <span className="animate-cursor inline-block h-3.5 w-2 bg-cyan-glow" />
-        </div>
-
-        <h2 className="max-w-2xl text-balance font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white">
-          Validate and ship before threats catch up.
-        </h2>
-
-        <div className="mt-9">
-          <Magnetic strength={0.24}>
-            <SplitButton
-              label="signup(pramanixlabs);"
-              icon="arrow"
-              variant="accent"
-              cursorLabel="SIGNUP"
-              onClick={onOpenTrial}
-            />
-          </Magnetic>
-        </div>
-      </div>
-
       {/* Wide staggered vertical scan-line gradient curtain transitioning obsidian -> emerald -> mineral-silver */}
       <div
         className="pointer-events-none flex h-32 w-full items-end gap-[2px] bg-obsidian"
@@ -249,14 +175,7 @@ export function CorridorFooterSection({
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-6 py-20 lg:px-16 lg:py-24 xl:px-20">
           <div className="grid grid-cols-1 items-start gap-8 pb-12 lg:grid-cols-12">
-            <pre className="hidden overflow-hidden rounded-lg border border-obsidian/15 bg-obsidian/95 px-3.5 py-4 font-mono text-[10px] leading-relaxed text-cyan-ice shadow-xl lg:col-span-3 lg:block xl:px-4 xl:text-[11px]">
-              <code>
-                {leftCode}
-                <span className="animate-cursor ml-0.5 inline-block h-3.5 w-2 bg-cyan-glow align-middle" />
-              </code>
-            </pre>
-
-            <div className="relative flex flex-col items-center text-center lg:col-span-6">
+            <div className="relative flex flex-col items-center text-center lg:col-span-12">
               {/* Rotating holographic reticle halo behind giant footer headline */}
               <div
                 aria-hidden="true"
@@ -269,54 +188,41 @@ export function CorridorFooterSection({
                 </span>
               </div>
 
-              <h2 className="relative z-10 font-pixel text-[clamp(2.25rem,5vw,4.35rem)] font-bold uppercase leading-[1.02] tracking-tight text-obsidian">
-                <span className="block">ACTIVATE</span>
-                <span className="block text-[#0A6E57]">PRAMANIX</span>
-                <span className="block">AI</span>
+              <h2 className="relative z-10 font-display text-[clamp(2.5rem,5vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-obsidian">
+                <span className="block">Let’s build</span>
+                <span className="block text-[#0A6E57]">something useful.</span>
               </h2>
 
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <Magnetic strength={0.22}>
                   <SplitButton
-                    label="Start Free Trial"
+                    label="Discuss a project"
                     icon="plus"
                     variant="dark"
                     cursorLabel="START"
-                    onClick={onOpenTrial}
+                    onClick={() => onOpenBooking('Custom project inquiry')}
                   />
                 </Magnetic>
                 <Magnetic strength={0.2}>
                   <SplitButton
-                    label="Pramanix Support"
+                    label="Explore projects"
                     icon="arrow"
                     variant="light"
-                    cursorLabel="TALK"
-                    onClick={() => onOpenBooking('Pramanix Support')}
+                    cursorLabel="VIEW"
+                    onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
                   />
                 </Magnetic>
               </div>
             </div>
 
-            <pre className="hidden overflow-hidden rounded-lg border border-obsidian/15 bg-obsidian/95 px-3.5 py-4 font-mono text-[10px] leading-relaxed text-cyan-ice shadow-xl lg:col-span-3 lg:block xl:px-4 xl:text-[11px]">
-              <code>
-                {rightCode}
-                <span className="animate-cursor ml-0.5 inline-block h-3.5 w-2 bg-cyan-glow align-middle" />
-              </code>
-            </pre>
           </div>
 
           {/* Structured Site Directory */}
-          <div className="mt-10 grid grid-cols-2 gap-8 border-t border-obsidian/15 pt-10 text-left sm:grid-cols-3 lg:grid-cols-4">
-            <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A6E57]">
-                pramanixlabs.com
-              </p>
-              <p className="mt-2 max-w-[30ch] text-xs leading-relaxed text-obsidian/75">
-                AI-native systems, continuous offensive security, and verifiable digital
-                provenance engineered for modern teams.
-              </p>
-            </div>
-
+          <div className="mb-8 flex items-center gap-3 border-t border-obsidian/15 pt-8">
+            <BrandMark className="h-9 w-9" color="#0A6E57" />
+            <div><p className="font-display text-base font-semibold">Pramanix Labs</p><p className="mt-0.5 text-xs text-obsidian/60">Independent product &amp; software studio</p></div>
+          </div>
+          <div className="grid grid-cols-1 gap-8 text-left sm:grid-cols-3">
             <div>
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-obsidian/60">
                 Projects
@@ -367,32 +273,27 @@ export function CorridorFooterSection({
 
             <div>
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-obsidian/60">
-                Platform
+                Explore
               </h3>
               <ul className="mt-3 space-y-2 text-xs font-semibold text-obsidian/85">
                 <li>
-                  <a href="#ai-core" className="hover:text-[#0A6E57] hover:underline">
-                    AI Core
+                  <a href="#services" className="hover:text-[#0A6E57] hover:underline">
+                    Services
                   </a>
                 </li>
                 <li>
-                  <a href="#ecosystem" className="hover:text-[#0A6E57] hover:underline">
-                    Telemetry Metrics
+                  <a href="#products" className="hover:text-[#0A6E57] hover:underline">
+                    Projects
                   </a>
                 </li>
                 <li>
-                  <a href="#pillars" className="hover:text-[#0A6E57] hover:underline">
-                    Build · Secure · Ship
-                  </a>
-                </li>
-                <li>
-                  <a href="#platform" className="hover:text-[#0A6E57] hover:underline">
-                    Live Workspace
+                  <a href="#founder" className="hover:text-[#0A6E57] hover:underline">
+                    About the founder
                   </a>
                 </li>
                 <li>
                   <a href="#pricing" className="hover:text-[#0A6E57] hover:underline">
-                    Plans &amp; Pricing
+                    Work with us
                   </a>
                 </li>
               </ul>
@@ -404,8 +305,8 @@ export function CorridorFooterSection({
               </h3>
               <ul className="mt-3 space-y-2 text-xs font-semibold text-obsidian/85">
                 <li>
-                  <a href="#cases" className="hover:text-[#0A6E57] hover:underline">
-                    Customer Impact
+                  <a href="https://www.linkedin.com/company/pramanix-labs/" target="_blank" rel="noreferrer" className="hover:text-[#0A6E57] hover:underline">
+                    LinkedIn
                   </a>
                 </li>
                 <li>
@@ -440,24 +341,13 @@ export function CorridorFooterSection({
                     Security Policy
                   </button>
                 </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={onOpenInbox}
-                    className="cursor-pointer hover:text-[#0A6E57] hover:underline"
-                  >
-                    Admin Inbox
-                  </button>
-                </li>
               </ul>
+              <button type="button" onClick={onOpenInbox} className="mt-4 border-t border-obsidian/10 pt-3 text-xs font-medium text-obsidian/55 transition-colors hover:text-[#0A6E57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A6E57]">Admin Inbox</button>
             </div>
           </div>
 
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-obsidian/15 pt-6 text-xs font-semibold text-obsidian/75 sm:flex-row">
-            <p>© 2026 PramanixLabs. All rights reserved.</p>
-            <p className="font-mono text-[11px] text-obsidian/65">
-              ISO 27001 · SOC 2 Type II Ready
-            </p>
+            <p>© 2026 Pramanix Labs. All rights reserved.</p>
           </div>
         </div>
       </footer>

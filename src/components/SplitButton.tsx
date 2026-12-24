@@ -54,7 +54,7 @@ export function SplitButton({
         )}
       </span>
       <span
-        className={`flex items-center rounded-full border px-5 font-mono text-xs font-semibold tracking-wide transition-colors duration-200 ${labelPillStyles}`}
+        className={`flex items-center rounded-full border px-5 font-sans text-xs font-semibold transition-colors duration-200 ${labelPillStyles}`}
       >
         {label}
       </span>

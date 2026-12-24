@@ -25,12 +25,11 @@ export function FaqSection() {
             <PixelScannerHeading barColor="#10E5A5">
               <p className="mb-3 font-mono text-xs text-cyan-glow">FAQ</p>
               <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.025em] text-white">
-                Questions teams ask before going live.
+                Questions about working with us.
               </h2>
             </PixelScannerHeading>
             <p className="mt-5 max-w-[40ch] text-sm leading-relaxed text-slate-300">
-              Clear answers on execution safety, modular adoption, compliance evidence, and
-              onboarding speed across the PramanixLabs platform.
+              Clear answers about our projects, development stages, and custom software work.
             </p>
           </div>
 

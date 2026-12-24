@@ -73,20 +73,18 @@ function ProductGlyph({ icon }: { icon: ProductCardItem['icon'] }) {
 function StatusBadge({ status }: { status: ProjectStatus }) {
   const toneClass =
     status === 'LIVE SOON'
-      ? 'border-cyan-glow/50 bg-cyan-glow/12 text-cyan-glow'
+      ? 'border-cyan-glow/25 bg-cyan-glow/[0.07] text-cyan-glow'
       : status === 'PUBLIC REPOSITORY'
-        ? 'border-emerald-pillar/40 bg-emerald-pillar/10 text-cyan-ice'
+        ? 'border-cyan-glow/25 bg-cyan-glow/[0.07] text-cyan-ice'
         : status === 'IN DEVELOPMENT'
-          ? 'border-slate-600/80 bg-obsidian text-slate-200'
-          : 'border-obsidian-border bg-obsidian/70 text-slate-400';
+          ? 'border-white/10 bg-white/[0.035] text-slate-200'
+          : 'border-white/10 bg-white/[0.025] text-slate-400';
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.06em] whitespace-nowrap ${toneClass}`}
+      className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.04em] whitespace-nowrap ${toneClass}`}
     >
-      {status === 'LIVE SOON' && (
-        <span className="h-1.5 w-1.5 rounded-full bg-cyan-glow" aria-hidden="true" />
-      )}
+      <span className={`h-1.5 w-1.5 rounded-full ${status === 'LIVE SOON' || status === 'PUBLIC REPOSITORY' ? 'bg-cyan-glow' : status === 'IN DEVELOPMENT' ? 'bg-amber-reticle' : 'bg-slate-500'}`} aria-hidden="true" />
       <span>{status}</span>
     </span>
   );

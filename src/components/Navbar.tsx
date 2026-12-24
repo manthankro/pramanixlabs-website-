@@ -10,43 +10,25 @@ interface NavbarProps {
   theme: SurfaceTheme;
   onOpenBooking: (presetPlan?: string) => void;
   onOpenTrial: () => void;
-  onOpenExposureCheck: () => void;
   onOpenInbox: () => void;
 }
 
 const NAV_LINKS = [
-  { href: '#ai-core', label: 'AI Core', index: '01' },
-  { href: '#ecosystem', label: 'Metrics', index: '02' },
-  { href: '#pillars', label: 'Lifecycle', index: '03' },
-  { href: '#products', label: 'Products', index: '04' },
-  { href: '#pricing', label: 'Plans', index: '05' },
-  { href: '#cases', label: 'Impact', index: '06' },
-  { href: '#faq', label: 'FAQ', index: '07' },
+  { href: '#services', label: 'Services', index: '01' },
+  { href: '#products', label: 'Projects', index: '02' },
+  { href: '#founder', label: 'About', index: '03' },
+  { href: '#pricing', label: 'Work with us', index: '04' },
+  { href: '#faq', label: 'FAQ', index: '05' },
 ];
 
 export function Navbar({
   theme,
   onOpenBooking,
   onOpenTrial,
-  onOpenExposureCheck,
   onOpenInbox,
 }: NavbarProps) {
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const isLight = theme === 'light';
-
-  useEffect(() => {
-    const updateProgress = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-      setScrollProgress(ratio);
-    };
-
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    return () => window.removeEventListener('scroll', updateProgress);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -66,10 +48,10 @@ export function Navbar({
       <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-6">
         <div
           data-nav-state={theme}
-          className={`pointer-events-auto relative mx-auto flex h-13 max-w-[1140px] items-center justify-between gap-2 overflow-hidden rounded-full border pl-4 pr-1.5 backdrop-blur-md transition-colors duration-300 sm:gap-4 sm:pl-5 sm:pr-2 ${
+          className={`pointer-events-auto relative mx-auto flex h-14 max-w-[1140px] items-center justify-between gap-3 rounded-full border px-3.5 backdrop-blur-xl transition-colors duration-300 sm:gap-4 sm:px-5 ${
             isLight
-              ? 'border-cyan-glow/30 bg-obsidian/94 text-cyan-ice shadow-[0_14px_38px_rgba(8,10,15,0.28)]'
-              : 'border-obsidian/10 bg-cyan-ice/94 text-obsidian shadow-[0_14px_38px_rgba(0,0,0,0.45)]'
+              ? 'border-white/10 bg-obsidian/94 text-cyan-ice shadow-[0_8px_24px_rgba(0,0,0,0.16)]'
+              : 'border-black/10 bg-cyan-ice/94 text-obsidian shadow-[0_8px_24px_rgba(0,0,0,0.08)]'
           }`}
         >
           <a
@@ -102,14 +84,14 @@ export function Navbar({
             <Magnetic strength={0.18} className="hidden sm:inline-block">
               <button
                 type="button"
-                onClick={() => onOpenBooking('Pramanix AI Suite')}
-                className={`inline-flex h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-4 font-mono text-[11px] font-semibold transition-colors ${
+                onClick={() => onOpenBooking('Custom project inquiry')}
+                className={`group inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-4 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow focus-visible:ring-offset-2 ${
                   isLight
                     ? 'border-cyan-glow/40 text-cyan-glow hover:bg-cyan-glow/15'
                     : 'border-obsidian/20 text-obsidian hover:bg-obsidian/10'
                 }`}
               >
-                Book Demo
+                Discuss a project <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </Magnetic>
 
@@ -120,7 +102,7 @@ export function Navbar({
               aria-expanded={menuOpen}
               aria-controls="fullscreen-nav-overlay"
               data-cursor="MENU"
-              className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 font-mono text-[11px] font-bold tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow ${
+              className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow ${
                 isLight
                   ? 'bg-cyan-glow text-obsidian hover:bg-white'
                   : 'bg-obsidian text-cyan-ice hover:bg-[#0A6E57] hover:text-white'
@@ -134,16 +116,6 @@ export function Navbar({
             </button>
           </div>
 
-          {/* Integrated scroll progress line along bottom edge of pill */}
-          <div className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] overflow-hidden rounded-full">
-            <div
-              className="h-full origin-left transition-transform duration-150"
-              style={{
-                backgroundColor: isLight ? '#10E5A5' : '#0A6E57',
-                transform: `scaleX(${scrollProgress})`,
-              }}
-            />
-          </div>
         </div>
       </header>
 
@@ -203,7 +175,7 @@ export function Navbar({
                         className="group flex items-baseline gap-4 border-b border-obsidian-border/70 py-2.5 transition-colors hover:border-cyan-glow/60"
                       >
                         <span className="font-mono text-xs text-cyan-glow">{link.index}</span>
-                        <span className="font-pixel text-[clamp(1.6rem,4vw,3.15rem)] font-bold uppercase tracking-tight text-white transition-transform duration-200 group-hover:translate-x-2 group-hover:text-cyan-glow">
+                        <span className="font-display text-[clamp(1.6rem,4vw,3.15rem)] font-semibold tracking-[-0.04em] text-white transition-transform duration-200 group-hover:translate-x-2 group-hover:text-cyan-glow">
                           {link.label}
                         </span>
                       </a>
@@ -248,16 +220,6 @@ export function Navbar({
                       type="button"
                       onClick={() => {
                         setMenuOpen(false);
-                        onOpenExposureCheck();
-                      }}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-cyan-glow/45 px-5 font-mono text-xs font-semibold text-cyan-ice hover:bg-cyan-glow/15"
-                    >
-                      <span>Live Domain Check</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMenuOpen(false);
                         onOpenInbox();
                       }}
                       className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-obsidian-border px-5 font-mono text-xs font-semibold text-slate-300 hover:border-cyan-glow/50 hover:text-cyan-glow"
@@ -272,7 +234,7 @@ export function Navbar({
             {/* Bottom bar */}
             <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 border-t border-obsidian-border/70 pt-5 font-mono text-[11px] text-slate-muted">
               <span>pramanix.route(all_systems);</span>
-              <span>ISO 27001 · SOC 2 Ready</span>
+              <span>Independent product &amp; software studio</span>
             </div>
           </motion.div>
         )}

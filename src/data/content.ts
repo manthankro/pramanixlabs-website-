@@ -943,7 +943,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-kavach',
     question: 'Is Kavach Scan live for general customers right now?',
     answer:
-      'Not yet. Kavach Scan is labeled Live Soon and is our first planned public release, currently preparing for controlled MVP evaluation. You can try the passive header, TLS, and DNS check preview on this page or register interest.',
+      'Not yet. Kavach Scan is labeled Live Soon and is preparing for controlled MVP evaluation. Follow the project portfolio for updates on its release.',
   },
   {
     id: 'faq-suite',
